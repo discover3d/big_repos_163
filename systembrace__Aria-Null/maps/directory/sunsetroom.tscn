@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://i7en2lax3mfw"]
+
+[ext_resource type="Script" uid="uid://c8j8s4821nlqm" path="res://scripts/General/Main.gd" id="1_08v5v"]
+[ext_resource type="TileSet" uid="uid://bkr78dc4k6d2c" path="res://assets/endlessmap.tres" id="2_ll18p"]
+[ext_resource type="TileSet" uid="uid://brgyu0uue80et" path="res://assets/navmaptiles.tres" id="3_x5unk"]
+[ext_resource type="PackedScene" uid="uid://8jpry8xrobtr" path="res://player.tscn" id="4_o0ikj"]
+[ext_resource type="PackedScene" uid="uid://dlqwvp3x2ob67" path="res://inventory.tscn" id="5_aicdf"]
+[ext_resource type="Script" uid="uid://eeeu08lo14xc" path="res://scripts/Environment/transition.gd" id="6_ieio7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukb73"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpp8i"]
+size = Vector2(48, 16)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_08v5v")
+
+[node name="TileMap" type="TileMap" parent="."]
+y_sort_enabled = true
+tile_set = ExtResource("2_ll18p")
+collision_visibility_mode = 2
+format = 2
+layer_0/name = "Ground"
+layer_0/y_sort_origin = 7
+layer_0/z_index = -10
+layer_1/name = "GroundDark"
+layer_1/modulate = Color(0.68, 0.68, 0.68, 1)
+layer_1/y_sort_origin = 7
+layer_1/z_index = -10
+layer_1/tile_data = PackedInt32Array(65535, 0, 1, -1, 0, 1, -65537, 0, 1, -131073, 0, 1, -196609, 0, 1, -262145, 0, 1, -262146, 0, 1, -262147, 0, 1, -262148, 0, 1, -262149, 0, 1, -262150, 0, 1, -196614, 0, 1, -131078, 0, 1, -131079, 0, 1, -131080, 0, 1, -131081, 0, 1, -131082, 0, 1, -131083, 0, 1, -131084, 0, 1, -131085, 0, 1, -131086, 0, 1, -131087, 0, 1, -131088, 0, 1, -65552, 0, 1, -65551, 0, 1, -65550, 0, 1, -65549, 0, 1, -65548, 0, 1, -65547, 0, 1, -65546, 0, 1, -65545, 0, 1, -65544, 0, 1, -65543, 0, 1, -65542, 0, 1, -65541, 0, 1, -131077, 0, 1, -196613, 0, 1, -196612, 0, 1, -131076, 0, 1, -65540, 0, 1, -65539, 0, 1, -131075, 0, 1, -196611, 0, 1, -196610, 0, 1, -131074, 0, 1, -65538, 0, 1, -327680, 0, 1, -262144, 0, 1, -196608, 0, 1, -131072, 0, 1, -65536, 0, 1, 0, 0, 1, -131071, 0, 1, -196607, 0, 1, -262143, 0, 1, -327679, 0, 1, -327678, 0, 1, -262142, 0, 1, -196606, 0, 1, -131070, 0, 1, -131069, 0, 1, -196605, 0, 1, -262141, 0, 1, -327677, 0, 1, -327676, 0, 1, -262140, 0, 1, -196604, 0, 1, -131068, 0, 1, -131067, 0, 1, -196603, 0, 1, -262139, 0, 1, -327675, 0, 1)
+layer_2/name = "Shadows"
+layer_2/modulate = Color(1, 1, 1, 0.501961)
+layer_2/y_sort_enabled = true
+layer_2/y_sort_origin = 7
+layer_2/z_index = -9
+layer_2/tile_data = PackedInt32Array(-196593, 0, 3, -131057, 0, 3, -1245185, 0, 3)
+layer_3/name = "1"
+layer_3/y_sort_enabled = true
+layer_3/y_sort_origin = 7
+layer_3/tile_data = PackedInt32Array(-262151, 196608, 1, -196615, 196608, 2, -262152, 131072, 1, -196616, 131072, 2, -262153, 131072, 1, -196617, 131072, 2, -262154, 131072, 1, -196618, 131072, 2, -262155, 131072, 1, -196619, 131072, 2, -262156, 131072, 1, -196620, 131072, 2, -262157, 131072, 1, -196621, 131072, 2, -262158, 131072, 1, -196622, 131072, 2, -262159, 131072, 1, -196623, 131072, 2, -262160, 131072, 1, -196624, 131072, 2)
+layer_4/name = "2"
+layer_4/y_sort_enabled = true
+layer_4/z_index = 1
+layer_4/tile_data = PackedInt32Array(-327687, 196608, 0, -327688, 131072, 0, -327689, 131072, 0, -327690, 131072, 0, -327691, 131072, 0, -327692, 131072, 0, -327693, 131072, 0, -327694, 131072, 0, -327695, 131072, 0, -327696, 131072, 0)
+
+[node name="NavMap" type="TileMap" parent="."]
+visible = false
+y_sort_enabled = true
+tile_set = ExtResource("3_x5unk")
+format = 2
+layer_0/y_sort_enabled = true
+layer_0/z_index = 99
+layer_0/tile_data = PackedInt32Array(1, 0, 0, -65535, 0, 0, 65534, 0, 0, -2, 0, 0, -327674, 0, 0, -262138, 0, 0, -196602, 0, 0, -131066, 0, 0, -65530, 0, 0, -65531, 0, 0, -65532, 0, 0, -65533, 0, 0, -65534, 0, 0, -3, 0, 0, -4, 0, 0, -5, 0, 0, -6, 0, 0, -262151, 0, 0, -7, 0, 0, -8, 0, 0, -9, 0, 0, -10, 0, 0, -11, 0, 0, -12, 0, 0, -13, 0, 0, -196615, 0, 0, -196616, 0, 0, -196617, 0, 0, -196618, 0, 0, -196619, 0, 0, -196620, 0, 0, -196621, 0, 0, -327687, 0, 0, -327686, 0, 0, -327685, 0, 0, -327684, 0, 0, -327683, 0, 0, -327682, 0, 0, -327681, 0, 0, -393216, 0, 0, -393215, 0, 0, -393214, 0, 0, -393213, 0, 0, -393212, 0, 0, -393211, 0, 0, -393210, 0, 0, -196622, 0, 0, -196623, 0, 0, -196624, 0, 0, -14, 0, 0, -15, 0, 0, -16, 0, 0, -196625, 0, 0, -196626, 0, 0, -196627, 0, 0, -196628, 0, 0, -196629, 0, 0, -131093, 0, 0, -65557, 0, 0, -21, 0, 0, -20, 0, 0, -19, 0, 0, -18, 0, 0, -17, 0, 0, 131070, 0, 0, 196606, 0, 0, 262142, 0, 0, 327678, 0, 0, 327679, 0, 0, 262144, 0, 0, 262145, 0, 0, 196609, 0, 0, 131073, 0, 0, 65537, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("4_o0ikj")]
+
+[node name="Inventory" parent="." instance=ExtResource("5_aicdf")]
+
+[node name="Transition" type="Area2D" parent="."]
+position = Vector2(-272, -32)
+script = ExtResource("6_ieio7")
+walk_direction = Vector2(-1, 0)
+exit_direction = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition"]
+shape = SubResource("RectangleShape2D_ukb73")
+
+[node name="Transition2" type="Area2D" parent="."]
+position = Vector2(0, 32)
+script = ExtResource("6_ieio7")
+pos = Vector2(0, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition2"]
+shape = SubResource("RectangleShape2D_vpp8i")

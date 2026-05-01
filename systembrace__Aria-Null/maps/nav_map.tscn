@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsf1bg0l8v511"]
+
+[ext_resource type="TileSet" uid="uid://brgyu0uue80et" path="res://assets/navmaptiles.tres" id="1_ulp44"]
+
+[node name="NavMap" type="TileMapLayer"]
+z_index = 99
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_ulp44")

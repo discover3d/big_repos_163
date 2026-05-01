@@ -1,0 +1,18 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://ponhgw6puma"]
+
+[sub_resource type="Gradient" id="Gradient_byjhy"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.76, 0.76, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rvdcv"]
+gradient = SubResource("Gradient_byjhy")
+
+[resource]
+lifetime_randomness = 0.75
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 1, 0)
+direction = Vector3(0, -2, 0)
+spread = 15.0
+initial_velocity_min = 95.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 300, 0)
+color_ramp = SubResource("GradientTexture1D_rvdcv")

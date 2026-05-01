@@ -1,0 +1,173 @@
+[gd_scene load_steps=19 format=3 uid="uid://d4ha7w8b1n0oi"]
+
+[ext_resource type="Script" uid="uid://c5eef30w6xtdw" path="res://scripts/Environment/Door.gd" id="1_l0hx2"]
+[ext_resource type="Texture2D" uid="uid://j4p0cexm3fbl" path="res://assets/environment/doorlight.png" id="2_ue3sf"]
+[ext_resource type="Texture2D" uid="uid://s1pjknfneltl" path="res://assets/environment/door.png" id="2_verrx"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="3_8240c"]
+[ext_resource type="Texture2D" uid="uid://dfemo0bfdkhpx" path="res://assets/environment/doornormal.png" id="3_suf4f"]
+[ext_resource type="AudioStream" uid="uid://cuvt54sy5bi7" path="res://assets/SFX/door.wav" id="4_n5n6y"]
+[ext_resource type="Texture2D" uid="uid://qbcmwpg32qgd" path="res://assets/particles/dust.png" id="5_hx5ft"]
+[ext_resource type="AudioStream" uid="uid://cf3hyewoeaj2y" path="res://assets/SFX/doorstop.wav" id="6_ho851"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pd5ly"]
+size = Vector2(32, 8)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_nuacy"]
+diffuse_texture = ExtResource("2_verrx")
+normal_texture = ExtResource("3_suf4f")
+
+[sub_resource type="Gradient" id="Gradient_nbjrn"]
+offsets = PackedFloat32Array(0, 0.388489, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kbfea"]
+gradient = SubResource("Gradient_nbjrn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x8tjp"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 3, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 4.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 10, 0)
+color_ramp = SubResource("GradientTexture1D_kbfea")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fd3fb"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 24, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 4.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 10, 0)
+color_ramp = SubResource("GradientTexture1D_kbfea")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gj8cr"]
+polygon = PackedVector2Array(1, -52, 1, 4, -17, 4, -17, -52)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_564c4"]
+diffuse_texture = ExtResource("2_verrx")
+normal_texture = ExtResource("3_suf4f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ejfrs"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 24, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 4.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 10, 0)
+color_ramp = SubResource("GradientTexture1D_kbfea")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hbef"]
+size = Vector2(32, 8)
+
+[node name="Door" type="CharacterBody2D"]
+collision_layer = 17920
+collision_mask = 256
+script = ExtResource("1_l0hx2")
+
+[node name="ClippingCheck" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClippingCheck"]
+shape = SubResource("RectangleShape2D_pd5ly")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 1, 0.47451, 1)
+range_item_cull_mask = 4
+texture = ExtResource("2_ue3sf")
+offset = Vector2(0, -29)
+height = 16.0
+
+[node name="Side1" type="Sprite2D" parent="."]
+light_mask = 7
+position = Vector2(-16, 0)
+texture = SubResource("CanvasTexture_nuacy")
+centered = false
+offset = Vector2(0, -52)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 56)
+
+[node name="Dust" type="GPUParticles2D" parent="Side1"]
+modulate = Color(1, 1, 1, 0.501961)
+show_behind_parent = true
+position = Vector2(16, 0)
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_x8tjp")
+texture = ExtResource("5_hx5ft")
+
+[node name="StopDust" type="GPUParticles2D" parent="Side1"]
+modulate = Color(1, 1, 1, 0.501961)
+position = Vector2(16, -20)
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_fd3fb")
+texture = ExtResource("5_hx5ft")
+one_shot = true
+explosiveness = 0.85
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Side1"]
+position = Vector2(16, 0)
+occluder = SubResource("OccluderPolygon2D_gj8cr")
+occluder_light_mask = 2
+
+[node name="Side2" type="Sprite2D" parent="."]
+light_mask = 7
+texture = SubResource("CanvasTexture_564c4")
+centered = false
+offset = Vector2(0, -52)
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 56)
+
+[node name="Dust" type="GPUParticles2D" parent="Side2"]
+modulate = Color(1, 1, 1, 0.501961)
+show_behind_parent = true
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_x8tjp")
+texture = ExtResource("5_hx5ft")
+
+[node name="StopDust" type="GPUParticles2D" parent="Side2"]
+modulate = Color(1, 1, 1, 0.501961)
+position = Vector2(0, -20)
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_ejfrs")
+texture = ExtResource("5_hx5ft")
+one_shot = true
+explosiveness = 0.85
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Side2"]
+position = Vector2(16, 0)
+occluder = SubResource("OccluderPolygon2D_gj8cr")
+occluder_light_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8hbef")
+
+[node name="Move" type="Node2D" parent="."]
+script = ExtResource("3_8240c")
+amt = 0.02
+
+[node name="Move" type="AudioStreamPlayer2D" parent="Move"]
+stream = ExtResource("4_n5n6y")
+attenuation = 12.5533
+max_polyphony = 4
+
+[node name="Stop" type="Node2D" parent="."]
+script = ExtResource("3_8240c")
+db = 3.0
+
+[node name="Stop" type="AudioStreamPlayer2D" parent="Stop"]
+stream = ExtResource("6_ho851")
+attenuation = 13.9287

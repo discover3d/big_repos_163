@@ -1,0 +1,143 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3p8jc2s8pehy"]
+
+[ext_resource type="Script" uid="uid://b06qxs70y1kk1" path="res://scripts/Menus/pause_menu.gd" id="1_66aww"]
+[ext_resource type="Theme" uid="uid://ma45dig1kfs" path="res://assets/font.tres" id="1_r487q"]
+[ext_resource type="Material" uid="uid://ctgm76uoutnkj" path="res://tint.tres" id="2_yx18b"]
+[ext_resource type="PackedScene" uid="uid://bty750ng6o6y0" path="res://options_menu.tscn" id="4_68wgi"]
+[ext_resource type="AudioStream" uid="uid://hup28qfco443" path="res://assets/SFX/back.wav" id="5_elefk"]
+[ext_resource type="AudioStream" uid="uid://c8oiprnpqbgvm" path="res://assets/SFX/select.wav" id="6_3s1bx"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="6_8yquh"]
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 270.0
+script = ExtResource("1_66aww")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+material = ExtResource("2_yx18b")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -35.0
+offset_right = 39.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_r487q")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="StartMenu" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="PanelContainer/MarginContainer/StartMenu"]
+layout_mode = 2
+theme = ExtResource("1_r487q")
+text = "Resume"
+
+[node name="Options" type="Button" parent="PanelContainer/MarginContainer/StartMenu"]
+layout_mode = 2
+theme = ExtResource("1_r487q")
+text = "Options
+"
+
+[node name="Checkpoint" type="Button" parent="PanelContainer/MarginContainer/StartMenu"]
+layout_mode = 2
+text = "Reset to checkpoint"
+
+[node name="Exit" type="Button" parent="PanelContainer/MarginContainer/StartMenu"]
+layout_mode = 2
+text = "Exit to main menu"
+
+[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/StartMenu"]
+layout_mode = 2
+theme = ExtResource("1_r487q")
+text = "Quit game"
+
+[node name="CheckpointMenu" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/CheckpointMenu"]
+layout_mode = 2
+text = "Are you sure you want to
+restart from the last save
+made at a checkpoint?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/CheckpointMenu"]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="PanelContainer/MarginContainer/CheckpointMenu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_r487q")
+disabled = true
+text = "Cancel
+"
+
+[node name="Confirm" type="Button" parent="PanelContainer/MarginContainer/CheckpointMenu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_r487q")
+disabled = true
+text = "Confirm"
+
+[node name="QuitMenu" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/QuitMenu"]
+layout_mode = 2
+theme = ExtResource("1_r487q")
+text = "Warning:
+Quitting during combat
+will not save the game.
+Quit?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/QuitMenu"]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="PanelContainer/MarginContainer/QuitMenu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_r487q")
+disabled = true
+text = "Cancel
+"
+
+[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/QuitMenu/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_r487q")
+disabled = true
+text = "Quit"
+
+[node name="OptionsMenu" parent="." instance=ExtResource("4_68wgi")]
+visible = false
+pause_menu = true
+
+[node name="SFXBack" type="Node2D" parent="."]
+script = ExtResource("6_8yquh")
+
+[node name="SFXBack" type="AudioStreamPlayer" parent="SFXBack"]
+stream = ExtResource("5_elefk")
+
+[node name="SFXConfirm" type="Node2D" parent="."]
+script = ExtResource("6_8yquh")
+
+[node name="SFXConfirm" type="AudioStreamPlayer" parent="SFXConfirm"]
+stream = ExtResource("6_3s1bx")

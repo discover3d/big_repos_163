@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://celtrlbji7kcl"]
+
+[ext_resource type="Script" uid="uid://c1jyrdn3nlnmk" path="res://scripts/Player/player_ghost.gd" id="1_gcvxx"]
+[ext_resource type="Script" uid="uid://bq28ykiqnx41l" path="res://scripts/General/Health.gd" id="3_qk66f"]
+[ext_resource type="FontFile" uid="uid://csv7ako1yenut" path="res://assets/font.png" id="4_7sfs6"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="4_w6u8s"]
+[ext_resource type="Material" uid="uid://ponhgw6puma" path="res://assets/sparks.tres" id="5_i05n0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8aud7"]
+radius = 1.0
+
+[node name="Player" type="CharacterBody2D" groups=["to_save"]]
+process_mode = 3
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_gcvxx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8aud7")
+disabled = true
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_qk66f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameOver" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -10.0
+offset_right = 36.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("4_7sfs6")
+theme_override_font_sizes/font_size = 20
+text = "DEAD"
+horizontal_alignment = 1
+
+[node name="Revive" type="Label" parent="CanvasLayer"]
+visible = false
+z_index = 10
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -14.0
+offset_right = 240.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("4_7sfs6")
+theme_override_font_sizes/font_size = 10
+text = "REVIVE"
+horizontal_alignment = 1
+
+[node name="DeathTimer" type="Timer" parent="."]
+process_mode = 1
+one_shot = true
+
+[node name="CustomParticleSpawner" type="Node2D" parent="."]
+position = Vector2(0, -8)
+script = ExtResource("4_w6u8s")
+particles = {
+"gib": Vector2(3, 6)
+}
+
+[node name="Sparks" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 0.47451, 1)
+emitting = false
+amount = 20
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.85
+process_material = ExtResource("5_i05n0")

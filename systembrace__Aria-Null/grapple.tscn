@@ -1,0 +1,143 @@
+[gd_scene load_steps=16 format=3 uid="uid://cdanq7v8w6uj8"]
+
+[ext_resource type="Script" uid="uid://bb0rholy6mlem" path="res://grapple.gd" id="1_cofiy"]
+[ext_resource type="Texture2D" uid="uid://cyr7q3j8txk61" path="res://assets/guns/grapple1.png" id="2_khr5t"]
+[ext_resource type="Texture2D" uid="uid://d1sw0jrv6rx46" path="res://assets/guns/grapple_empty1.png" id="3_nsfqe"]
+[ext_resource type="Texture2D" uid="uid://22cweiavlvd" path="res://assets/guns/grapple3.png" id="3_y6cqb"]
+[ext_resource type="Texture2D" uid="uid://d0muqugqyrbaa" path="res://assets/guns/grapple_empty3.png" id="4_ifvcy"]
+[ext_resource type="Texture2D" uid="uid://cqgk51ogxnal5" path="res://assets/guns/grapple2.png" id="4_wr4ui"]
+[ext_resource type="Texture2D" uid="uid://carbw7ukjgpt0" path="res://assets/guns/cloak.png" id="5_y6cqb"]
+[ext_resource type="Texture2D" uid="uid://demrjvmjuo86q" path="res://assets/guns/grapple_empty2.png" id="5_yqlf2"]
+[ext_resource type="Texture2D" uid="uid://cqy7nc8lwk8cd" path="res://assets/particles/smoke.png" id="9_yqlf2"]
+[ext_resource type="Material" uid="uid://bfq2822la1vq2" path="res://DustPuffSmall.tres" id="10_thnml"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="11_66nx3"]
+[ext_resource type="AudioStream" uid="uid://wui53tx6wdab" path="res://assets/SFX/harpoon_fire.wav" id="12_o0c5i"]
+[ext_resource type="AudioStream" uid="uid://c8gyx6826osq6" path="res://assets/SFX/reel.ogg" id="13_o0c5i"]
+[ext_resource type="AudioStream" uid="uid://cn0tq4lw8rbvn" path="res://assets/SFX/harpoon_reload.wav" id="14_o0c5i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f4kb3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nsfqe")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ifvcy")
+}],
+"loop": true,
+"name": &"empty_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_yqlf2")
+}],
+"loop": true,
+"name": &"empty_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_khr5t")
+}],
+"loop": true,
+"name": &"full",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_y6cqb")
+}],
+"loop": true,
+"name": &"full_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wr4ui")
+}],
+"loop": true,
+"name": &"full_up",
+"speed": 5.0
+}]
+
+[node name="Harpoon" type="Node2D"]
+script = ExtResource("1_cofiy")
+gun_name = "harpoon"
+buffertime = 0.2
+standtime = 0.25
+numshots = 6
+
+[node name="StandTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BufferTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Cloak" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(2, 4)
+texture = ExtResource("5_y6cqb")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_f4kb3")
+animation = &"full"
+centered = false
+offset = Vector2(0, -5)
+
+[node name="Flash" type="GPUParticles2D" parent="Sprite"]
+position = Vector2(23, -1)
+emitting = false
+amount = 15
+texture = ExtResource("9_yqlf2")
+one_shot = true
+explosiveness = 0.9
+process_material = ExtResource("10_thnml")
+
+[node name="Gunshot" type="Node2D" parent="Sprite"]
+process_mode = 3
+position = Vector2(19, 0)
+script = ExtResource("11_66nx3")
+amt = 0.05
+db = -4.5
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Sprite/Gunshot"]
+stream = ExtResource("12_o0c5i")
+attenuation = 2.07053
+
+[node name="Tether" type="Line2D" parent="."]
+z_index = 1
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.15
+default_color = Color(0.545098, 0.556863, 0.568627, 1)
+
+[node name="Reel" type="Node2D" parent="."]
+script = ExtResource("11_66nx3")
+amt = 0.0
+db = 10.0
+loop = true
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Reel"]
+stream = ExtResource("13_o0c5i")
+
+[node name="Reload" type="Node2D" parent="."]
+script = ExtResource("11_66nx3")
+amt = 0.05
+db = -4.5
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Reload"]
+stream = ExtResource("14_o0c5i")
+
+[node name="PullTimer" type="Timer" parent="."]
+one_shot = true

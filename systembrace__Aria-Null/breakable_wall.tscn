@@ -1,0 +1,93 @@
+[gd_scene load_steps=14 format=3 uid="uid://8hhbvnfmn480"]
+
+[ext_resource type="Script" uid="uid://uwce4c7su7fy" path="res://breakable_wall.gd" id="1_7uxdk"]
+[ext_resource type="Script" uid="uid://cm28rqr4oyr58" path="res://scripts/General/Hurtbox.gd" id="2_7uxdk"]
+[ext_resource type="Script" uid="uid://bq28ykiqnx41l" path="res://scripts/General/Health.gd" id="3_4gb7y"]
+[ext_resource type="PackedScene" uid="uid://klwh5vhm6noe" path="res://maps/tile_map.tscn" id="4_4gb7y"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="5_7ggvq"]
+[ext_resource type="Texture2D" uid="uid://tudp3jqe3tyr" path="res://assets/environment/crack.png" id="5_l2u15"]
+[ext_resource type="Texture2D" uid="uid://dohrjcvlnw28b" path="res://assets/particles/explosion/dustcloud.png" id="6_k5vkq"]
+[ext_resource type="Material" uid="uid://d1iotupl2onkf" path="res://WallDust.tres" id="8_muxw3"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="9_318pj"]
+[ext_resource type="AudioStream" uid="uid://dg8nihbm7s5sw" path="res://assets/SFX/wallhit.wav" id="10_d3qut"]
+[ext_resource type="AudioStream" uid="uid://ctchh1fv6hpox" path="res://assets/SFX/wallbreak.wav" id="10_muxw3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gb7y"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ggvq"]
+size = Vector2(40, 40)
+
+[node name="BreakableWall" type="CharacterBody2D" groups=["objs_to_load"]]
+collision_layer = 5632
+collision_mask = 0
+script = ExtResource("1_7uxdk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4gb7y")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("3_4gb7y")
+maxhp = 5.0
+hurtbox = NodePath("../Hurtbox")
+has_popups = false
+metadata/_custom_type_script = "uid://bq28ykiqnx41l"
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("2_7uxdk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_7ggvq")
+
+[node name="IFrames" type="Timer" parent="Hurtbox"]
+process_mode = 1
+one_shot = true
+
+[node name="HitBuffer" type="Timer" parent="Hurtbox"]
+process_mode = 1
+one_shot = true
+
+[node name="TileMap" parent="." instance=ExtResource("4_4gb7y")]
+
+[node name="Sprite2D" type="Sprite2D" parent="TileMap"]
+modulate = Color(1, 1, 1, 0.25098)
+z_index = 1
+texture = ExtResource("5_l2u15")
+offset = Vector2(0, -8)
+
+[node name="PartSpawner" type="Node2D" parent="."]
+position = Vector2(0, 8)
+script = ExtResource("5_7ggvq")
+particles = {
+"gib": Vector2(4, 8),
+"rubble": Vector2(8, 10)
+}
+
+[node name="DustPuff" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 64
+texture = ExtResource("6_k5vkq")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("8_muxw3")
+
+[node name="Hit" type="Node2D" parent="."]
+script = ExtResource("9_318pj")
+amt = 0.1
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Hit"]
+stream = ExtResource("10_d3qut")
+
+[node name="Break" type="Node2D" parent="."]
+script = ExtResource("9_318pj")
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Break"]
+stream = ExtResource("10_muxw3")
+
+[editable path="TileMap"]

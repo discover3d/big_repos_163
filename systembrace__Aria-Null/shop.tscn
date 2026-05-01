@@ -1,0 +1,274 @@
+[gd_scene load_steps=14 format=3 uid="uid://ckk12lfqtnbtr"]
+
+[ext_resource type="Theme" uid="uid://ma45dig1kfs" path="res://assets/font.tres" id="2_7ao1f"]
+[ext_resource type="Script" uid="uid://dnk3t3ssg81bn" path="res://scripts/Menus/ShopItem.gd" id="2_j655u"]
+[ext_resource type="Texture2D" uid="uid://b6u058j082uft" path="res://assets/HUD/healingorb1.png" id="3_alada"]
+[ext_resource type="Script" uid="uid://djri7qg86acf1" path="res://scripts/Menus/shop.gd" id="3_k6tqo"]
+[ext_resource type="ButtonGroup" uid="uid://vbm2woxv3lmx" path="res://shopbutton.tres" id="4_jhjpa"]
+[ext_resource type="Material" uid="uid://ctgm76uoutnkj" path="res://tint.tres" id="6_igw40"]
+[ext_resource type="Texture2D" uid="uid://cr2ee3gowhwnp" path="res://assets/HUD/grenades.png" id="6_k2ecv"]
+[ext_resource type="AudioStream" uid="uid://c8oiprnpqbgvm" path="res://assets/SFX/select.wav" id="7_0brdx"]
+[ext_resource type="Texture2D" uid="uid://drrvihg5rtlaa" path="res://assets/HUD/earthshaker.png" id="7_6ijp3"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="7_hln1q"]
+[ext_resource type="AudioStream" uid="uid://hup28qfco443" path="res://assets/SFX/back.wav" id="8_ap1ll"]
+[ext_resource type="PackedScene" uid="uid://d3pvk53uhr5lr" path="res://help_desk.tscn" id="9_msgp6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sw5c6"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.101961, 0.101961, 0.101961, 0.6)
+border_blend = true
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 135.0
+offset_right = 480.0
+offset_bottom = 135.0
+theme = ExtResource("2_7ao1f")
+script = ExtResource("3_k6tqo")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+material = ExtResource("6_igw40")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -181.0
+offset_top = -33.0
+offset_right = 181.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_7ao1f")
+current_tab = 0
+
+[node name="Supply" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply"]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+
+[node name="VScrollBar" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer"]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemList" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar"]
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nanos" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList"]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("4_jhjpa")
+script = ExtResource("2_j655u")
+description = "Restores you to full health and ammo when used.
+The nanomachines stored in this orb coat your body and repair it."
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_alada")
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "Nanos"
+
+[node name="Num" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "x3"
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Nanos/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "50"
+
+[node name="Earthshaker" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList"]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("4_jhjpa")
+script = ExtResource("2_j655u")
+description = "A small machine that packs a powerful punch, sending a shockwave through the ground that stuns enemies and knocks them back. Charge to increase area and damage."
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7_6ijp3")
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "Earthshaker"
+
+[node name="Num" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "x3"
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Earthshaker/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "3"
+
+[node name="Grenades" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("4_jhjpa")
+script = ExtResource("2_j655u")
+description = "Causes a large explosion that deals 2 damage. When charged, deals damage on impact before exploding. Can be hit or shot to increase damage."
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("6_k2ecv")
+stretch_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "Grenades"
+
+[node name="Num" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "x3"
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer/VScrollBar/ItemList/Grenades/MarginContainer/HBoxContainer"]
+layout_mode = 2
+text = "6"
+
+[node name="Description" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(180, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme = ExtResource("2_7ao1f")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sw5c6")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply"]
+layout_mode = 2
+
+[node name="Purchase" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("2_7ao1f")
+text = "Purchase"
+
+[node name="Sell" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Supply/HBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("2_7ao1f")
+text = "Sell
+"
+
+[node name="Help Desk" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" instance=ExtResource("9_msgp6")]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("2_7ao1f")
+text = "Exit"
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Select" type="Node2D" parent="."]
+script = ExtResource("7_hln1q")
+amt = 0.02
+
+[node name="Select" type="AudioStreamPlayer" parent="Select"]
+stream = ExtResource("7_0brdx")
+
+[node name="Back" type="Node2D" parent="."]
+script = ExtResource("7_hln1q")
+amt = 0.02
+
+[node name="Back" type="AudioStreamPlayer" parent="Back"]
+stream = ExtResource("8_ap1ll")

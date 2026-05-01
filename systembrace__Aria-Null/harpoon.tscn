@@ -1,0 +1,207 @@
+[gd_scene load_steps=26 format=3 uid="uid://c7gf78o4y13qq"]
+
+[ext_resource type="Script" uid="uid://uhs5aad0mt8q" path="res://harpoon.gd" id="1_yxyyu"]
+[ext_resource type="Texture2D" uid="uid://cxqlo6hv2p8cl" path="res://assets/guns/harpoon/harpoonend2.png" id="2_dg8wr"]
+[ext_resource type="Script" uid="uid://debekff0asmbd" path="res://scripts/General/Hitbox.gd" id="3_0v313"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="3_njfb7"]
+[ext_resource type="Texture2D" uid="uid://t0pjbp3dltlx" path="res://assets/guns/harpoon/harpoonend3.png" id="3_x6c02"]
+[ext_resource type="Texture2D" uid="uid://co0d8apbl8syg" path="res://assets/guns/harpoon/harpoonend4.png" id="4_mi2xq"]
+[ext_resource type="Texture2D" uid="uid://dcvkwtqmmxvp8" path="res://assets/guns/harpoon/harpoonend5.png" id="5_ulou1"]
+[ext_resource type="Texture2D" uid="uid://cvvu8jvy0xxb8" path="res://assets/guns/harpoon/harpoonend1.png" id="6_igpqq"]
+[ext_resource type="Texture2D" uid="uid://bbtd3bfjj30ro" path="res://assets/guns/harpoon/harpoonend6.png" id="7_umq8a"]
+[ext_resource type="Texture2D" uid="uid://bl7l3jxije0ji" path="res://assets/guns/harpoon/harpoonend7.png" id="8_0n0ki"]
+[ext_resource type="Texture2D" uid="uid://ctrqytvqbwpn6" path="res://assets/guns/harpoon/harpoonend8.png" id="9_ljs0s"]
+[ext_resource type="Texture2D" uid="uid://h52luk0g80po" path="res://assets/guns/harpoon/harpoonend9.png" id="10_kshyd"]
+[ext_resource type="Texture2D" uid="uid://p068w0gd7vqe" path="res://assets/guns/harpoon/harpoontip.png" id="11_o40dd"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="14_x6c02"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="15_ulou1"]
+[ext_resource type="AudioStream" uid="uid://ckdenr1gd1eps" path="res://assets/SFX/harpoon_hit_wall.wav" id="16_igpqq"]
+[ext_resource type="AudioStream" uid="uid://bqcqtnhl665jw" path="res://assets/SFX/earthshaker.wav" id="17_igpqq"]
+[ext_resource type="AudioStream" uid="uid://cbix5cjnxd1wj" path="res://assets/SFX/reel_snap.wav" id="17_umq8a"]
+[ext_resource type="AudioStream" uid="uid://dns7eemxr3tpe" path="res://assets/SFX/deflect.wav" id="19_0n0ki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxyyu"]
+size = Vector2(10, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxyyu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dg8wr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x6c02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mi2xq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ulou1")
+}],
+"loop": true,
+"name": &"active",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_igpqq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_umq8a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0n0ki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ljs0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kshyd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_igpqq")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 18.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0v313"]
+radius = 5.0
+height = 28.0
+
+[sub_resource type="Gradient" id="Gradient_3jeve"]
+offsets = PackedFloat32Array(0, 0.194245, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.633094)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rp5rv"]
+gradient = SubResource("Gradient_3jeve")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x6c02"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 30.0
+initial_velocity_min = 400.0
+initial_velocity_max = 600.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_rp5rv")
+
+[node name="HarpoonProj" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 553984
+script = ExtResource("1_yxyyu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yxyyu")
+
+[node name="Mask" type="Sprite2D" parent="."]
+position = Vector2(0, -19)
+offset = Vector2(-5, 0)
+
+[node name="End" type="AnimatedSprite2D" parent="Mask"]
+position = Vector2(-9.5, 0)
+sprite_frames = SubResource("SpriteFrames_yxyyu")
+frame_progress = 0.817273
+
+[node name="Tip" type="Sprite2D" parent="Mask"]
+position = Vector2(7, 0)
+texture = ExtResource("11_o40dd")
+
+[node name="Shadow" type="Node2D" parent="."]
+position = Vector2(0, -7)
+
+[node name="Sprite2D" type="Sprite2D" parent="Shadow"]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+z_as_relative = false
+position = Vector2(0, -4.5)
+scale = Vector2(1.875, 0.25)
+texture = ExtResource("3_njfb7")
+offset = Vector2(0, 18)
+
+[node name="Hitbox" type="Area2D" parent="." node_paths=PackedStringArray("targetparent")]
+position = Vector2(0, -19)
+collision_layer = 2097152
+collision_mask = 6
+script = ExtResource("3_0v313")
+targetparent = NodePath("..")
+base_knockback = 50
+start_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 10)
+shape = SubResource("CapsuleShape2D_0v313")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ChargeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CustomParticleSpawner" type="Node2D" parent="."]
+position = Vector2(0, -19)
+script = ExtResource("14_x6c02")
+particles = {
+"gib": Vector2(2, 3)
+}
+
+[node name="Slash" type="GPUParticles2D" parent="."]
+process_mode = 3
+position = Vector2(0, -19)
+emitting = false
+lifetime = 0.1
+one_shot = true
+explosiveness = 0.9
+trail_enabled = true
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_x6c02")
+
+[node name="HitWall" type="Node2D" parent="."]
+position = Vector2(0, -19)
+script = ExtResource("15_ulou1")
+amt = 0.05
+db = -4.5
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="HitWall"]
+stream = ExtResource("16_igpqq")
+
+[node name="ReelSnap" type="Node2D" parent="."]
+position = Vector2(0, -19)
+script = ExtResource("15_ulou1")
+amt = 0.05
+db = -4.5
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ReelSnap"]
+stream = ExtResource("17_umq8a")
+
+[node name="Activate" type="Node2D" parent="."]
+position = Vector2(0, -19)
+script = ExtResource("15_ulou1")
+amt = 0.05
+free_when_finished = true
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Activate"]
+stream = ExtResource("17_igpqq")
+
+[node name="FreeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Deflect" type="Node2D" parent="."]
+process_mode = 3
+position = Vector2(0, -19)
+script = ExtResource("15_ulou1")
+pitchlevel = 0.92
+
+[node name="Deflect" type="AudioStreamPlayer2D" parent="Deflect"]
+stream = ExtResource("19_0n0ki")
+pitch_scale = 1.56

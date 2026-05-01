@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://cl6uduck6xmy6"]
+
+[ext_resource type="Texture2D" uid="uid://cl8dvexsgi1ou" path="res://assets/enemy/spawner1.png" id="1_do4sb"]
+[ext_resource type="Script" uid="uid://d1l2mk78wuidn" path="res://scripts/Enemies/spawner.gd" id="1_yesxg"]
+[ext_resource type="Texture2D" uid="uid://br3vxi8axkik6" path="res://assets/enemy/spawner2.png" id="2_whahr"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="4_a3ikm"]
+[ext_resource type="AudioStream" uid="uid://d05yqahui4up7" path="res://assets/SFX/spawn.wav" id="5_0mao6"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="5_uuuue"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ruc8o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_do4sb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_whahr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a0myg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_a3ikm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Spawner" type="Node2D"]
+script = ExtResource("1_yesxg")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -8)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ruc8o")
+frame_progress = 0.639012
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_a0myg")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Spawn" type="Node2D" parent="."]
+script = ExtResource("5_uuuue")
+amt = 0.2
+
+[node name="Spawn" type="AudioStreamPlayer2D" parent="Spawn"]
+stream = ExtResource("5_0mao6")
+attenuation = 6.72717

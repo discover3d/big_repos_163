@@ -1,0 +1,654 @@
+[gd_scene load_steps=75 format=3 uid="uid://b4iwg3s04rul"]
+
+[ext_resource type="Script" uid="uid://b6ue6y1ubku3t" path="res://scripts/Enemies/Enemy.gd" id="1_od6br"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="2_vaspn"]
+[ext_resource type="Script" uid="uid://bq28ykiqnx41l" path="res://scripts/General/Health.gd" id="3_5myd1"]
+[ext_resource type="Script" uid="uid://bm4d3nvdirwn6" path="res://scripts/General/Hitstun.gd" id="4_vo4rq"]
+[ext_resource type="Script" uid="uid://nrokacc3on2h" path="res://scripts/General/Knockback.gd" id="5_5cfkt"]
+[ext_resource type="Script" uid="uid://c0evrhs3ion0u" path="res://scripts/Enemies/SearchField.gd" id="6_d1bmb"]
+[ext_resource type="Texture2D" uid="uid://4j6efy1x7p4i" path="res://assets/spotted.png" id="7_ir022"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="8_7dhvx"]
+[ext_resource type="AudioStream" uid="uid://haa2q4xhasam" path="res://assets/SFX/gunmanspotted.wav" id="9_3jwcq"]
+[ext_resource type="Script" uid="uid://dpcqb87qsp5hh" path="res://scripts/General/Navigator.gd" id="10_fs2tm"]
+[ext_resource type="Script" uid="uid://cgxh7yo8j2dom" path="res://scripts/AI/Enemy_State_Machine.gd" id="11_4d146"]
+[ext_resource type="Script" uid="uid://b8m1xiqegt3tv" path="res://RangedState.gd" id="12_vaspn"]
+[ext_resource type="PackedScene" uid="uid://bmdin3w6xbs2i" path="res://gun.tscn" id="13_5myd1"]
+[ext_resource type="Script" uid="uid://dlvlhpglxq5g2" path="res://scripts/AI/Enemy_Wander.gd" id="13_gb34d"]
+[ext_resource type="AudioStream" uid="uid://mc5kmachsqb3" path="res://assets/SFX/gunmantelegraph.wav" id="14_304qa"]
+[ext_resource type="Script" uid="uid://bgl0i5e2a45pv" path="res://scripts/AI/Enemy_Follow.gd" id="14_r7mtp"]
+[ext_resource type="Script" uid="uid://b7ngrxx7p0lqw" path="res://scripts/AI/Enemy_Return.gd" id="15_ol2hp"]
+[ext_resource type="AudioStream" uid="uid://c57wblj0eo7ta" path="res://assets/SFX/gunmandie.wav" id="18_3jwcq"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="18_nygby"]
+[ext_resource type="Texture2D" uid="uid://cpipdyqqtr8rx" path="res://assets/HUD/parrywindow/parrywindow1.png" id="19_6536x"]
+[ext_resource type="Texture2D" uid="uid://bxqg1ha0ge8x8" path="res://assets/HUD/parrywindow/parrywindow2.png" id="20_dyahv"]
+[ext_resource type="Script" uid="uid://bvl6d6jfjjq27" path="res://scripts/Enemies/ParryTelegraph.gd" id="21_3mfj2"]
+[ext_resource type="Texture2D" uid="uid://bm8typcmu41fn" path="res://assets/gunman/walk/gunman_walk1.png" id="26_7yxkp"]
+[ext_resource type="Texture2D" uid="uid://dmiu2bbj42g4t" path="res://assets/gunman/gun_idle/gunman_gun_idle.png" id="26_gl177"]
+[ext_resource type="Script" uid="uid://cm28rqr4oyr58" path="res://scripts/General/Hurtbox.gd" id="26_lb1qh"]
+[ext_resource type="Texture2D" uid="uid://c3cyptkssx4ff" path="res://assets/gunman/gun_walk/gunman_gun_walk1.png" id="26_ng1w5"]
+[ext_resource type="Texture2D" uid="uid://cxnihnkqde5b3" path="res://assets/gunman/walk/gunman_walk2.png" id="27_3rxuh"]
+[ext_resource type="Texture2D" uid="uid://clqfp0moqlylh" path="res://assets/gunman/gun_walk/gunman_gun_walk2.png" id="27_pu4l6"]
+[ext_resource type="Script" uid="uid://bxr6gevmm25ns" path="res://scripts/General/AnimationController.gd" id="27_qt0xt"]
+[ext_resource type="Texture2D" uid="uid://ci8m5jfk07pfk" path="res://assets/gunman/walk/gunman_walk3.png" id="28_bfqjn"]
+[ext_resource type="Shader" uid="uid://ceihqmpa8c4l3" path="res://hitflash.gdshader" id="28_do3b6"]
+[ext_resource type="Texture2D" uid="uid://bfpab3hxg5gwl" path="res://assets/gunman/gun_walk/gunman_gun_walk3.png" id="28_y3dsc"]
+[ext_resource type="Texture2D" uid="uid://bsoq7y7gwmhci" path="res://assets/gunman/idle/gunman_idle1.png" id="29_e6v43"]
+[ext_resource type="Texture2D" uid="uid://bdsvmwlak0nyf" path="res://assets/gunman/walk/gunman_walk4.png" id="29_f7ejs"]
+[ext_resource type="Texture2D" uid="uid://sgcpvwcwg6gv" path="res://assets/gunman/gun_walk/gunman_gun_walk4.png" id="29_seo45"]
+[ext_resource type="Texture2D" uid="uid://cfqn3q0fdg480" path="res://assets/gunman/gun_walk/gunman_gun_walk5.png" id="30_1t2k1"]
+[ext_resource type="Texture2D" uid="uid://b3st2yqeys5lm" path="res://assets/gunman/walk/gunman_walk5.png" id="30_dc6pi"]
+[ext_resource type="Texture2D" uid="uid://bk2oq6neyytdh" path="res://assets/gunman/idle/gunman_idle2.png" id="32_3jwcq"]
+[ext_resource type="Texture2D" uid="uid://d4fjukdypf73x" path="res://assets/gunman/idle/gunman_idle3.png" id="33_304qa"]
+[ext_resource type="Texture2D" uid="uid://bixxh533l1pqd" path="res://assets/gunman/idle/gunman_idle4.png" id="34_f5skv"]
+[ext_resource type="Texture2D" uid="uid://d22p3ev51dcks" path="res://assets/gunman/idle/gunman_idle5.png" id="35_i4po0"]
+[ext_resource type="Texture2D" uid="uid://cl67rm72jwht6" path="res://assets/gunman/idle/gunman_idle6.png" id="36_51q43"]
+[ext_resource type="Texture2D" uid="uid://dnwmmlfam6gim" path="res://assets/gunman/stun/gunman_stun1.png" id="37_r4xqd"]
+[ext_resource type="Texture2D" uid="uid://cx0n25pdny6dr" path="res://assets/gunman/stun/gunman_stun2.png" id="38_5nra4"]
+[ext_resource type="Texture2D" uid="uid://dir0w5qund8us" path="res://assets/gunman/stun/gunman_stun3.png" id="39_06h80"]
+[ext_resource type="Texture2D" uid="uid://bv0u3e8qgwg04" path="res://assets/gunman/stun/gunman_stun4.png" id="40_63dgy"]
+[ext_resource type="Texture2D" uid="uid://cs1gc77tmwq1a" path="res://assets/gunman/stun/gunman_stun5.png" id="41_3jwcq"]
+[ext_resource type="Texture2D" uid="uid://c7us60bil543p" path="res://assets/gunman/stun/gunman_stun6.png" id="42_304qa"]
+[ext_resource type="Texture2D" uid="uid://e5u2clriwqit" path="res://assets/gunman/stun/gunman_stun7.png" id="43_f5skv"]
+[ext_resource type="Texture2D" uid="uid://0m0i4v2ale1k" path="res://assets/gunman/stun/gunman_stun8.png" id="44_i4po0"]
+[ext_resource type="AudioStream" uid="uid://cppvsy8ltytuh" path="res://assets/SFX/gunmanhit.wav" id="57_3jwcq"]
+[ext_resource type="Script" uid="uid://b3mm4c2p88gy8" path="res://scripts/General/Pushbox.gd" id="77_hom36"]
+[ext_resource type="Script" uid="uid://dohwhud7lnijx" path="res://scripts/particles/ParticleManager.gd" id="78_rs7eq"]
+[ext_resource type="Material" uid="uid://ponhgw6puma" path="res://assets/sparks.tres" id="79_cli6h"]
+[ext_resource type="Material" uid="uid://bknjsruqvyo2u" path="res://slash.tres" id="80_wfqlq"]
+[ext_resource type="Material" uid="uid://cj3unqpolh673" path="res://onhit.tres" id="81_fs134"]
+[ext_resource type="Material" uid="uid://db175lnv3fkq2" path="res://parryeffect.tres" id="82_t7jf0"]
+[ext_resource type="Script" uid="uid://dcdqrvdtoncen" path="res://scripts/particles/Tracksand.gd" id="85_kvjhn"]
+[ext_resource type="Texture2D" uid="uid://b7os7p445lkis" path="res://assets/particles/sand.png" id="86_0g1eh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_svst3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vaspn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t3beo"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_73ito"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 10, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_va0s8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_6536x")
+}],
+"loop": true,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_dyahv")
+}],
+"loop": true,
+"name": &"on",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_03825"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rwh1y"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ce4ns"]
+resource_local_to_scene = true
+shader = ExtResource("28_do3b6")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/alpha = 1.0
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxp2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_gl177")
+}],
+"loop": true,
+"name": &"gun_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_ng1w5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_pu4l6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_y3dsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_seo45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_1t2k1")
+}],
+"loop": true,
+"name": &"gun_run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_3jwcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_3jwcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_3jwcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e6v43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_304qa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i4po0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i4po0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i4po0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_51q43")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_7yxkp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_3rxuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_bfqjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_f7ejs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_dc6pi")
+}],
+"loop": true,
+"name": &"run",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_r4xqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_5nra4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_06h80")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_63dgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_3jwcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_304qa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_f5skv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_i4po0")
+}],
+"loop": true,
+"name": &"stun",
+"speed": 8.0
+}]
+
+[sub_resource type="Animation" id="Animation_lbcy3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_6d7id"]
+resource_name = "hitflash"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.04, 0.07, 0.1),
+"transitions": PackedFloat32Array(1e-05, 1e-05, 1e-05),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5ngj"]
+_data = {
+&"RESET": SubResource("Animation_lbcy3"),
+&"hitflash": SubResource("Animation_6d7id")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6yph"]
+size = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_geibj"]
+offsets = PackedFloat32Array(0, 0.388489, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_34yls"]
+gradient = SubResource("Gradient_geibj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6hnv5"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 2, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 4.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 10, 0)
+color_ramp = SubResource("GradientTexture1D_34yls")
+
+[node name="gunman" type="CharacterBody2D" groups=["objs_to_load"]]
+collision_layer = 256
+collision_mask = 131584
+script = ExtResource("1_od6br")
+type = "gunman"
+max_speed = 40.0
+accel = 8.0
+can_jump = true
+grappleable = true
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_svst3")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("3_5myd1")
+maxhp = 3.0
+hurtbox = NodePath("../Hurtbox")
+
+[node name="Hitstun" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("4_vo4rq")
+hurtbox = NodePath("../Hurtbox")
+stun_time = 2.5
+
+[node name="StunTimer" type="Timer" parent="Hitstun"]
+one_shot = true
+
+[node name="Knockback" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "health", "hitstun")]
+script = ExtResource("5_5cfkt")
+hurtbox = NodePath("../Hurtbox")
+health = NodePath("../Health")
+hitstun = NodePath("../Hitstun")
+knockback_modifier = 0.5
+
+[node name="SearchField" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("6_d1bmb")
+
+[node name="ViewRayCast" type="RayCast2D" parent="SearchField"]
+collision_mask = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchField"]
+visible = false
+shape = SubResource("CircleShape2D_t3beo")
+
+[node name="Spotted" type="GPUParticles2D" parent="SearchField"]
+position = Vector2(0, -30)
+emitting = false
+amount = 1
+texture = ExtResource("7_ir022")
+lifetime = 0.5
+one_shot = true
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_73ito")
+
+[node name="SFXSpotted" type="Node2D" parent="SearchField"]
+script = ExtResource("8_7dhvx")
+amt = 0.1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SearchField/SFXSpotted"]
+stream = ExtResource("9_3jwcq")
+
+[node name="Navigator" type="Node2D" parent="."]
+script = ExtResource("10_fs2tm")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Navigator"]
+navigation_layers = 3
+
+[node name="Timer" type="Timer" parent="Navigator"]
+one_shot = true
+
+[node name="AI" type="Node2D" parent="." node_paths=PackedStringArray("initial_state", "searchfield", "hurtbox", "hitstun", "health")]
+script = ExtResource("11_4d146")
+initial_state = NodePath("Wander")
+searchfield = NodePath("../SearchField")
+hurtbox = NodePath("../Hurtbox")
+hitstun = NodePath("../Hitstun")
+health = NodePath("../Health")
+can_retarget = true
+
+[node name="Attack" type="Node2D" parent="AI" node_paths=PackedStringArray("hitstun", "navigator")]
+script = ExtResource("12_vaspn")
+recharge_time = 1.75
+has_melee = false
+hitstun = NodePath("../../Hitstun")
+spread_angle = 0
+spread_time = 0.0
+navigator = NodePath("../../Navigator")
+stay_away = true
+combat_dist = 240
+min_dist = 128
+max_dist = 192
+
+[node name="RayCast2D" type="RayCast2D" parent="AI/Attack"]
+collision_mask = 512
+
+[node name="Gun" parent="AI/Attack" instance=ExtResource("13_5myd1")]
+z_index = 1
+position = Vector2(0, -16)
+gun_name = "pistol_enemy"
+standtime = 0.5
+bullet_speed = 185
+numshots = 1
+
+[node name="Timer" type="Timer" parent="AI/Attack"]
+one_shot = true
+
+[node name="DelayTimer" type="Timer" parent="AI/Attack"]
+one_shot = true
+
+[node name="LockTimer" type="Timer" parent="AI/Attack"]
+one_shot = true
+
+[node name="Ready" type="Node2D" parent="AI/Attack"]
+script = ExtResource("8_7dhvx")
+amt = 0.1
+db = -4.5
+metadata/_custom_type_script = "uid://e68cld8r8c04"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AI/Attack/Ready"]
+stream = ExtResource("14_304qa")
+
+[node name="Wander" type="Node" parent="AI"]
+script = ExtResource("13_gb34d")
+min_wander = null
+max_wander = null
+wander_radius = null
+
+[node name="WanderTime" type="Timer" parent="AI/Wander"]
+one_shot = true
+
+[node name="Follow" type="Node" parent="AI" node_paths=PackedStringArray("navigator")]
+script = ExtResource("14_r7mtp")
+attack_dist = null
+navigator = NodePath("../../Navigator")
+
+[node name="Return" type="Node" parent="AI" node_paths=PackedStringArray("navigator")]
+script = ExtResource("15_ol2hp")
+navigator = NodePath("../../Navigator")
+
+[node name="Die" type="Node2D" parent="AI"]
+script = ExtResource("8_7dhvx")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AI/Die"]
+stream = ExtResource("18_3jwcq")
+
+[node name="ScrapSpawner" type="Node2D" parent="AI"]
+position = Vector2(0, -8)
+script = ExtResource("18_nygby")
+particles = {
+"scrap": Vector2(5, 5)
+}
+
+[node name="ParryTelegraph" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("shoot_state")]
+z_index = 11
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_va0s8")
+animation = &"off"
+script = ExtResource("21_3mfj2")
+shoot_state = NodePath("../AI/Attack")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_lb1qh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_03825")
+
+[node name="IFrames" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="HitBuffer" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_rwh1y")
+
+[node name="AnimationController" type="Node2D" parent="." node_paths=PackedStringArray("hitstun", "health", "gun")]
+position = Vector2(0, -16)
+script = ExtResource("27_qt0xt")
+hitstun = NodePath("../Hitstun")
+health = NodePath("../Health")
+gun = NodePath("../AI/Attack/Gun")
+gun_anims = true
+hastarget = true
+runspeed = 4
+recovername = "run"
+randomidle = 60.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimationController"]
+material = SubResource("ShaderMaterial_ce4ns")
+sprite_frames = SubResource("SpriteFrames_wxp2x")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.189327
+offset = Vector2(0, 3)
+
+[node name="Flash" type="AnimationPlayer" parent="AnimationController/AnimatedSprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_q5ngj")
+}
+
+[node name="Flicker" type="Timer" parent="AnimationController"]
+
+[node name="Pushbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 256
+script = ExtResource("77_hom36")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pushbox"]
+visible = false
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_rwh1y")
+
+[node name="FXManager" type="Node2D" parent="." node_paths=PackedStringArray("hurtbox", "partspawner")]
+position = Vector2(0, -8)
+script = ExtResource("78_rs7eq")
+hurtbox = NodePath("../Hurtbox")
+partspawner = NodePath("CustomParticleSpawner")
+
+[node name="Sparks" type="GPUParticles2D" parent="FXManager"]
+process_mode = 3
+modulate = Color(1, 1, 0.47451, 1)
+emitting = false
+amount = 20
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.85
+process_material = ExtResource("79_cli6h")
+
+[node name="Slash" type="GPUParticles2D" parent="FXManager"]
+process_mode = 3
+modulate = Color(0.898039, 0.0705882, 0.313726, 1)
+emitting = false
+amount = 16
+lifetime = 0.15
+one_shot = true
+explosiveness = 0.75
+trail_enabled = true
+process_material = ExtResource("80_wfqlq")
+
+[node name="OnHit" type="GPUParticles2D" parent="FXManager"]
+process_mode = 3
+emitting = false
+amount = 15
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+trail_enabled = true
+process_material = ExtResource("81_fs134")
+
+[node name="OnParry" type="GPUParticles2D" parent="FXManager"]
+process_mode = 3
+modulate = Color(0.898039, 0.0705882, 0.313726, 1)
+emitting = false
+amount = 40
+lifetime = 0.15
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+process_material = ExtResource("82_t7jf0")
+
+[node name="CustomParticleSpawner" type="Node2D" parent="FXManager"]
+script = ExtResource("18_nygby")
+particles = {
+"blood": Vector2(7, 12),
+"gib": Vector2(3, 6)
+}
+
+[node name="Hit" type="Node2D" parent="FXManager"]
+script = ExtResource("8_7dhvx")
+amt = 0.05
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="FXManager/Hit"]
+position = Vector2(0, -8)
+stream = ExtResource("57_3jwcq")
+
+[node name="Tracksand" type="Area2D" parent="."]
+show_behind_parent = true
+collision_layer = 0
+collision_mask = 2048
+script = ExtResource("85_kvjhn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tracksand"]
+shape = SubResource("RectangleShape2D_h6yph")
+
+[node name="Sand" type="GPUParticles2D" parent="Tracksand"]
+modulate = Color(1, 1, 1, 0.501961)
+show_behind_parent = true
+emitting = false
+amount = 64
+texture = ExtResource("86_0g1eh")
+process_material = SubResource("ParticleProcessMaterial_6hnv5")
+
+[connection signal="timeout" from="Hitstun/StunTimer" to="Hitstun" method="stop"]
+[connection signal="timeout" from="AI/Wander/WanderTime" to="AI/Wander" method="_on_timer_timeout"]

@@ -1,0 +1,82 @@
+[gd_scene load_steps=14 format=3 uid="uid://bwp507kjof5yu"]
+
+[ext_resource type="Script" uid="uid://cp207opp80g1h" path="res://scripts/particles/rubble.gd" id="1_r2spt"]
+[ext_resource type="Texture2D" uid="uid://h8umhxryya73" path="res://assets/particles/rubble1.png" id="2_nokq2"]
+[ext_resource type="Texture2D" uid="uid://dx3wogtlm0vr2" path="res://assets/particles/rubble2.png" id="3_b1py7"]
+[ext_resource type="Texture2D" uid="uid://0utr01nj4ajh" path="res://assets/particles/rubble3.png" id="4_c7xvq"]
+[ext_resource type="Texture2D" uid="uid://cedd4dp44eyxu" path="res://assets/particles/rubble4.png" id="5_tbab3"]
+[ext_resource type="Texture2D" uid="uid://dv5v7lohfy568" path="res://assets/particles/rubble5.png" id="6_oadcb"]
+[ext_resource type="Texture2D" uid="uid://rcqqj4wmsmtt" path="res://assets/particles/rubble6.png" id="7_0bl5h"]
+[ext_resource type="Texture2D" uid="uid://cuy2ulns68hdk" path="res://assets/particles/rubble7.png" id="8_q5ke4"]
+[ext_resource type="Texture2D" uid="uid://bvqmul26g3t5l" path="res://assets/particles/rubble8.png" id="9_ykkhd"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="10_ti62d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cx5u"]
+size = Vector2(8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frcfq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nokq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b1py7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c7xvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tbab3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_oadcb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0bl5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q5ke4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ykkhd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kecj4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ti62d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Rubble" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 29696
+script = ExtResource("1_r2spt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_0cx5u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_frcfq")
+frame = 4
+frame_progress = 0.673059
+offset = Vector2(0, -2)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_kecj4")

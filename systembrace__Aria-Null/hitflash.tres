@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bmrq30ofeb7kt"]
+
+[ext_resource type="Shader" uid="uid://ceihqmpa8c4l3" path="res://hitflash.gdshader" id="1_wonht"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_wonht")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/alpha = 1.0
+shader_parameter/flash_value = 0.0

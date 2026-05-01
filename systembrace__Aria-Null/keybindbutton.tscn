@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://r2k1uavp2wec"]
+
+[ext_resource type="Script" uid="uid://cfottvopqlhg0" path="res://scripts/Menus/keybindbutton.gd" id="1_3ci4i"]
+[ext_resource type="Theme" uid="uid://ma45dig1kfs" path="res://assets/font.tres" id="2_yugv3"]
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(0, 18)
+focus_mode = 0
+disabled = true
+script = ExtResource("1_3ci4i")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Action" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_yugv3")
+text = "lol"
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Event" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_yugv3")
+text = "lmao"

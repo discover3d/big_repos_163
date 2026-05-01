@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://d3pvk53uhr5lr"]
+
+[ext_resource type="Material" uid="uid://nhbj8and4kdg" path="res://static.tres" id="1_dbq2t"]
+[ext_resource type="Theme" uid="uid://ma45dig1kfs" path="res://assets/font.tres" id="1_rmcpn"]
+[ext_resource type="Script" uid="uid://sg71bxygr1d4" path="res://help_desk.gd" id="2_ekpub"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="4_pbmjq"]
+[ext_resource type="AudioStream" uid="uid://c8oiprnpqbgvm" path="res://assets/SFX/select.wav" id="5_hbt4x"]
+[ext_resource type="AudioStream" uid="uid://hup28qfco443" path="res://assets/SFX/back.wav" id="6_58ocp"]
+
+[node name="Help Desk" type="VBoxContainer"]
+custom_minimum_size = Vector2(364, 142)
+theme = ExtResource("1_rmcpn")
+script = ExtResource("2_ekpub")
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Static" type="ColorRect" parent="MarginContainer"]
+visible = false
+material = ExtResource("1_dbq2t")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="MarginContainer/CenterContainer"]
+layout_mode = 2
+
+[node name="Connect" type="Button" parent="MarginContainer/CenterContainer"]
+layout_mode = 2
+text = "Connect"
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Select" type="Node2D" parent="."]
+script = ExtResource("4_pbmjq")
+amt = 0.02
+
+[node name="Select" type="AudioStreamPlayer" parent="Select"]
+stream = ExtResource("5_hbt4x")
+
+[node name="Back" type="Node2D" parent="."]
+script = ExtResource("4_pbmjq")
+amt = 0.02
+
+[node name="Back" type="AudioStreamPlayer" parent="Back"]
+stream = ExtResource("6_58ocp")

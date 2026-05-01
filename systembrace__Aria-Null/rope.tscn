@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvknv1vfgxtwt"]
+
+[ext_resource type="Script" uid="uid://d3ayhv7yibqi8" path="res://rope.gd" id="1_0756u"]
+
+[node name="Rope" type="Node2D"]
+script = ExtResource("1_0756u")
+
+[node name="End" type="Node2D" parent="."]
+position = Vector2(30, 0)

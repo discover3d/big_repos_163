@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bdnr0d762ucfk"]
+
+[ext_resource type="Shader" uid="uid://cbk61adg53b20" path="res://tintsprite.gdshader" id="1_xqnrk"]
+
+[resource]
+shader = ExtResource("1_xqnrk")
+shader_parameter/amt = 0.5

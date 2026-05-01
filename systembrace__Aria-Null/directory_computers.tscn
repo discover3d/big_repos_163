@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=4 uid="uid://i8s2bjeq1oww"]
+
+[ext_resource type="Script" uid="uid://brqb5mb01qxo0" path="res://scripts/Environment/directorylights.gd" id="1_5gmkj"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="3_mum0i"]
+[ext_resource type="AudioStream" uid="uid://bwappwv6rapjv" path="res://assets/SFX/computer_hum.wav" id="4_5jtvn"]
+[ext_resource type="TileSet" uid="uid://cukbje60p36ak" path="res://directory_tileset.tres" id="4_sqpll"]
+
+[node name="DirectoryComputer" type="Node2D"]
+
+[node name="Light" type="ColorRect" parent="."]
+offset_right = 80.0
+offset_bottom = 32.0
+script = ExtResource("1_5gmkj")
+tvs = [Vector2(1, 1), Vector2(2, 1)]
+
+[node name="Hum" type="Node2D" parent="Light"]
+position = Vector2(36, 16)
+script = ExtResource("3_mum0i")
+db = -4.0
+loop = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Light/Hum"]
+stream = ExtResource("4_5jtvn")
+attenuation = 8.28211
+
+[node name="1" type="TileMapLayer" parent="."]
+light_mask = 23
+y_sort_enabled = true
+use_parent_material = true
+position = Vector2(0, -8)
+tile_map_data = PackedByteArray("AAAAAAEAAQAAAAEAAAAAAAIAAQAAAAIAAAAEAAEAAQAGAAEAAAAEAAIAAQAGAAIAAAABAAEAAQAFAAEAAAACAAEAAQAFAAEAAAADAAEAAQACAAEAAAACAAIAAQADAAIAAAADAAIAAQAEAAIAAAABAAIAAQABAAIAAAA=")
+tile_set = ExtResource("4_sqpll")
+y_sort_origin = 7
+
+[node name="2" type="TileMapLayer" parent="."]
+light_mask = 23
+z_index = 1
+y_sort_enabled = true
+use_parent_material = true
+position = Vector2(0, -8)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAEAAAAAQAGAAAAAAABAAAAAQADAAAAAAACAAAAAQAEAAAAAAADAAAAAQACAAAAAAA=")
+tile_set = ExtResource("4_sqpll")

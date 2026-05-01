@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://bajh25s036skn"
+path="res://.godot/imported/tinyfont.png-e35ec7a7f64b4ea8bfd0b78e9c1b4839.fontdata"
+
+[deps]
+
+source_file="res://assets/tinyfont.png"
+dest_files=["res://.godot/imported/tinyfont.png-e35ec7a7f64b4ea8bfd0b78e9c1b4839.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("32-127")
+kerning_pairs=PackedStringArray()
+columns=16
+rows=6
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(1, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=false
+scaling_mode=1

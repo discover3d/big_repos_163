@@ -1,0 +1,167 @@
+[gd_scene load_steps=21 format=3 uid="uid://coje374qkbrxv"]
+
+[ext_resource type="Script" uid="uid://dmatvjhi7yabx" path="res://scripts/General/bullet.gd" id="1_278mi"]
+[ext_resource type="Texture2D" uid="uid://barxcfh0e24gc" path="res://assets/bullets/bullet2.png" id="2_s83fl"]
+[ext_resource type="Texture2D" uid="uid://dxrros0ilr3cm" path="res://assets/bullets/bullet1.png" id="3_gby6y"]
+[ext_resource type="Texture2D" uid="uid://byvhyxq5uujcy" path="res://assets/bullets/smallbullet2.png" id="3_l5hug"]
+[ext_resource type="Script" uid="uid://debekff0asmbd" path="res://scripts/General/Hitbox.gd" id="4_fk0mh"]
+[ext_resource type="Texture2D" uid="uid://b3ei425vet3gj" path="res://assets/bullets/smallbullet1.png" id="5_a7v7v"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="5_ahmgy"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="6_xygvd"]
+[ext_resource type="AudioStream" uid="uid://70m0skvrg3sh" path="res://assets/SFX/bullethitwall.wav" id="7_0h144"]
+[ext_resource type="AudioStream" uid="uid://dns7eemxr3tpe" path="res://assets/SFX/deflect.wav" id="8_8ko7i"]
+[ext_resource type="Texture2D" uid="uid://6iuhoxypkjtd" path="res://assets/environment/basiclight.tres" id="11_0dsfl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ocwq3"]
+radius = 2.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rqwws"]
+radius = 6.0
+height = 26.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oxhhl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_l5hug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_s83fl")
+}],
+"loop": false,
+"name": &"enemy",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_a7v7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gby6y")
+}],
+"loop": false,
+"name": &"player",
+"speed": 1.0
+}]
+
+[sub_resource type="Curve" id="Curve_uxcl8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_s8ldt"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.388889, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ax5ub"]
+width = 64
+curve = SubResource("Curve_s8ldt")
+
+[sub_resource type="Gradient" id="Gradient_thvdm"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.529412, 0.701961, 1, 1, 0.34902, 0.458824, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_al6ce"]
+gradient = SubResource("Gradient_thvdm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hm6nw"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(0, 0, 0)
+direction = Vector3(0, 0, 0)
+spread = 35.0
+initial_velocity_min = 256.0
+initial_velocity_max = 512.0
+gravity = Vector3(0, 0, 0)
+damping_min = 2048.0
+damping_max = 2048.0
+color_ramp = SubResource("GradientTexture1D_al6ce")
+alpha_curve = SubResource("CurveTexture_ax5ub")
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 553984
+script = ExtResource("1_278mi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -19)
+shape = SubResource("CircleShape2D_ocwq3")
+
+[node name="FreeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Hitbox" type="Area2D" parent="." node_paths=PackedStringArray("targetparent")]
+position = Vector2(0, -19)
+collision_layer = 128
+collision_mask = 12
+script = ExtResource("4_fk0mh")
+targetparent = NodePath("..")
+base_knockback = 100
+start_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_rqwws")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_as_relative = false
+position = Vector2(0, -19)
+sprite_frames = SubResource("SpriteFrames_oxhhl")
+animation = &"player"
+
+[node name="Light" type="PointLight2D" parent="AnimatedSprite2D"]
+enabled = false
+color = Color(0.529412, 0.701961, 1, 1)
+energy = 0.5
+range_item_cull_mask = 3
+shadow_item_cull_mask = 0
+texture = ExtResource("11_0dsfl")
+height = 16.0
+
+[node name="PartSpawner" type="Node2D" parent="."]
+script = ExtResource("5_ahmgy")
+bullet = true
+particles = {
+"gib": Vector2(1, 3)
+}
+
+[node name="BloodSpawner" type="Node2D" parent="."]
+script = ExtResource("5_ahmgy")
+bullet = true
+particles = {
+"blood": Vector2(4, 4)
+}
+
+[node name="Trail" type="Line2D" parent="."]
+show_behind_parent = true
+position = Vector2(0, -19)
+points = PackedVector2Array(0, 0, 0, 0)
+width = 4.0
+width_curve = SubResource("Curve_uxcl8")
+default_color = Color(0.529412, 0.701961, 1, 1)
+
+[node name="Sparks" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+trail_lifetime = 0.02
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_hm6nw")
+
+[node name="HitWall" type="Node2D" parent="."]
+script = ExtResource("6_xygvd")
+amt = 0.1
+db = -3.0
+
+[node name="HitWall" type="AudioStreamPlayer2D" parent="HitWall"]
+stream = ExtResource("7_0h144")
+max_distance = 480.0
+
+[node name="Deflect" type="Node2D" parent="."]
+script = ExtResource("6_xygvd")
+
+[node name="Deflect" type="AudioStreamPlayer2D" parent="Deflect"]
+stream = ExtResource("8_8ko7i")

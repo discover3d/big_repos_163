@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://domjgwvu7gwb5"]
+
+[ext_resource type="Script" uid="uid://c6pboaftdx6ly" path="res://scripts/General/fade_transition.gd" id="1_1y36q"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="2_x1rtj"]
+[ext_resource type="AudioStream" uid="uid://pxajrigyghl5" path="res://assets/SFX/discover.wav" id="3_qghwt"]
+
+[sub_resource type="Gradient" id="Gradient_dgk0i"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h3qup"]
+gradient = SubResource("Gradient_dgk0i")
+width = 1
+height = 1
+
+[node name="FadeTransition" type="Sprite2D"]
+process_mode = 3
+modulate = Color(1, 1, 1, 0.501961)
+top_level = true
+z_index = 99
+texture = SubResource("GradientTexture2D_h3qup")
+centered = false
+script = ExtResource("1_1y36q")
+
+[node name="Discover" type="Node2D" parent="."]
+script = ExtResource("2_x1rtj")
+db = -6.0
+free_when_finished = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Discover"]
+stream = ExtResource("3_qghwt")

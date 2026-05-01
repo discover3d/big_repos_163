@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://mqo2vw7mwahy"]
+
+[ext_resource type="Script" uid="uid://dngndf13fgfw4" path="res://scripts/particles/gib.gd" id="1_u55o6"]
+[ext_resource type="Texture2D" uid="uid://lx511sqlnren" path="res://assets/particles/gib1.png" id="2_hdabq"]
+[ext_resource type="Texture2D" uid="uid://cf33fgycfcj15" path="res://assets/particles/gib2.png" id="3_71wy6"]
+[ext_resource type="Texture2D" uid="uid://b6kqevdhtl8ao" path="res://assets/particles/gib3.png" id="4_3sthc"]
+[ext_resource type="Texture2D" uid="uid://bxayo3jds0hfi" path="res://assets/particles/gib4.png" id="5_d7erm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a73rv"]
+size = Vector2(4, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4hawr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hdabq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_71wy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3sthc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d7erm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Gib" type="CharacterBody2D"]
+z_index = -1
+collision_layer = 0
+collision_mask = 512
+script = ExtResource("1_u55o6")
+size = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a73rv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4hawr")
+offset = Vector2(0, -2)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true

@@ -1,0 +1,86 @@
+[gd_scene load_steps=14 format=3 uid="uid://dymy8xuhl6w1q"]
+
+[ext_resource type="Material" uid="uid://cdkt1pqn7d8ul" path="res://outline.tres" id="1_hivul"]
+[ext_resource type="Script" uid="uid://detou7meornbb" path="res://scripts/Environment/panel.gd" id="1_syp1a"]
+[ext_resource type="Texture2D" uid="uid://xx6qdg3sv6vg" path="res://assets/environment/panel.png" id="2_mdmnr"]
+[ext_resource type="Texture2D" uid="uid://co3ac3evo1r8q" path="res://assets/environment/panel_active1.png" id="3_1uqao"]
+[ext_resource type="Texture2D" uid="uid://n7fe6xr2e200" path="res://assets/environment/panelnormal.png" id="3_kvf0m"]
+[ext_resource type="Texture2D" uid="uid://ik2yxjw8r255" path="res://assets/environment/panel_active2.png" id="4_mpvag"]
+[ext_resource type="Texture2D" uid="uid://seew3j3s85iu" path="res://assets/environment/panel_light.png" id="7_wk5q8"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wt2il"]
+radius = 18.0
+height = 54.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8nack"]
+size = Vector2(16, 16)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ijedh"]
+diffuse_texture = ExtResource("2_mdmnr")
+normal_texture = ExtResource("3_kvf0m")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0gyyq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1uqao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mpvag")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 16.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_w3k4i"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.501961)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2erfk"]
+gradient = SubResource("Gradient_w3k4i")
+
+[node name="Panel" type="Area2D" groups=["objs_to_load"]]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("1_syp1a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_wt2il")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 1536
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_8nack")
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+light_mask = 7
+material = ExtResource("1_hivul")
+position = Vector2(0, -1)
+texture = SubResource("CanvasTexture_ijedh")
+offset = Vector2(0, -11)
+
+[node name="Popup" type="AnimatedSprite2D" parent="."]
+visible = false
+light_mask = 8
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_0gyyq")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.0685353
+offset = Vector2(0, -11)
+
+[node name="PointLight2D" type="PointLight2D" parent="Popup"]
+range_item_cull_mask = 15
+texture = ExtResource("7_wk5q8")
+offset = Vector2(0, -15)
+height = 12.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(2.38419e-07, -1.19209e-07)
+scale = Vector2(0.25, 0.25)
+texture = SubResource("GradientTexture2D_2erfk")

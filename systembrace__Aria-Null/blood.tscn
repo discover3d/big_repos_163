@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://bit6rliyhmos4"]
+
+[ext_resource type="Script" uid="uid://cdhvbvb21r02c" path="res://scripts/particles/blood.gd" id="1_umcdc"]
+[ext_resource type="Shader" uid="uid://cbk61adg53b20" path="res://tintsprite.gdshader" id="2_yts2y"]
+[ext_resource type="Texture2D" uid="uid://bh4r6kuiy4lqq" path="res://assets/particles/blood1.png" id="3_6qhg0"]
+[ext_resource type="Texture2D" uid="uid://drrswhoqap14q" path="res://assets/particles/blood3.png" id="4_c03u7"]
+[ext_resource type="Texture2D" uid="uid://drrgy3nhh3wlb" path="res://assets/particles/blood2.png" id="4_mfiq4"]
+[ext_resource type="Texture2D" uid="uid://bw86ybyxxtkwb" path="res://assets/particles/blood4.png" id="5_iiq6u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdgtp"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n6d3o"]
+shader = ExtResource("2_yts2y")
+shader_parameter/amt = 0.25
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yr6iv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6qhg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mfiq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c03u7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_iiq6u")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_i6dly"]
+_data = [Vector2(0, 1), 0.0, -0.978022, 0, 0, Vector2(1, 0), -0.318461, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ypbfe"]
+offsets = PackedFloat32Array(0.155689, 0.700599, 1)
+colors = PackedColorArray(0.215686, 0, 0.670588, 1, 0.211765, 0.235294, 1, 1, 0.34902, 0.458824, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_etoch"]
+radius = 2.0
+
+[node name="Blood" type="CharacterBody2D"]
+z_index = -1
+collision_layer = 0
+collision_mask = 512
+script = ExtResource("1_umcdc")
+size = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_pdgtp")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_n6d3o")
+sprite_frames = SubResource("SpriteFrames_yr6iv")
+
+[node name="Trail" type="Line2D" parent="Sprite"]
+show_behind_parent = true
+z_index = -1
+points = PackedVector2Array(0, -3, 0, -3, 0, -3)
+width = 2.0
+width_curve = SubResource("Curve_i6dly")
+default_color = Color(0.215686, 0, 0.670588, 1)
+gradient = SubResource("Gradient_ypbfe")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CollectArea" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 65536
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea"]
+rotation = 1.5708
+shape = SubResource("CircleShape2D_etoch")

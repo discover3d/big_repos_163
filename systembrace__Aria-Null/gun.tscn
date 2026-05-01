@@ -1,0 +1,261 @@
+[gd_scene load_steps=30 format=3 uid="uid://bmdin3w6xbs2i"]
+
+[ext_resource type="Script" uid="uid://cvqy0db4geaon" path="res://scripts/General/Gun.gd" id="1_psn3y"]
+[ext_resource type="Texture2D" uid="uid://carbw7ukjgpt0" path="res://assets/guns/cloak.png" id="2_3o8im"]
+[ext_resource type="Shader" uid="uid://cbk61adg53b20" path="res://tintsprite.gdshader" id="3_dsftm"]
+[ext_resource type="Texture2D" uid="uid://buccqq6ukoi81" path="res://assets/guns/cherry_pistol1.png" id="3_tbu6m"]
+[ext_resource type="Texture2D" uid="uid://cu4si4obr6xvh" path="res://assets/guns/pistol3.png" id="4_gvhbq"]
+[ext_resource type="Texture2D" uid="uid://csh583gtm87js" path="res://assets/guns/cherry_pistol3.png" id="4_xylyd"]
+[ext_resource type="Texture2D" uid="uid://md5847eukcca" path="res://assets/guns/cherry_pistol2.png" id="5_4e65p"]
+[ext_resource type="Texture2D" uid="uid://dv758u7qc8edr" path="res://assets/guns/pistol1.png" id="5_m7rmb"]
+[ext_resource type="Texture2D" uid="uid://drbp4b00qpxks" path="res://assets/guns/shotgun3.png" id="6_bocjb"]
+[ext_resource type="Texture2D" uid="uid://bohoqknlhuqai" path="res://assets/guns/pistol2.png" id="6_w65rm"]
+[ext_resource type="Texture2D" uid="uid://cgowlvkskxr8r" path="res://assets/guns/shotgun1.png" id="7_awkr7"]
+[ext_resource type="Texture2D" uid="uid://deul7d3j8div0" path="res://assets/guns/flash.png" id="7_vrrva"]
+[ext_resource type="Texture2D" uid="uid://m6r3na3mf1ig" path="res://assets/guns/shotgun2.png" id="8_21qtr"]
+[ext_resource type="Texture2D" uid="uid://kifrekcifg4y" path="res://assets/guns/pistol_enemy1.png" id="8_b2i5a"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="8_hbs7y"]
+[ext_resource type="Texture2D" uid="uid://cdm2y77v8cpxp" path="res://assets/guns/pistol_enemy3.png" id="9_sufsp"]
+[ext_resource type="Texture2D" uid="uid://dujl02wpjaix4" path="res://assets/guns/pistol_enemy2.png" id="10_bo1sm"]
+[ext_resource type="Texture2D" uid="uid://6iuhoxypkjtd" path="res://assets/environment/basiclight.tres" id="10_r2ro1"]
+[ext_resource type="AudioStream" uid="uid://bg88x63em46dp" path="res://assets/SFX/pistol.wav" id="11_olyca"]
+[ext_resource type="Texture2D" uid="uid://iu8xlkuxhfqy" path="res://assets/guns/flash_enemy.png" id="13_xylyd"]
+[ext_resource type="Texture2D" uid="uid://l1td1rsghc1s" path="res://assets/spider/turret/turret1.png" id="15_yod5m"]
+[ext_resource type="Texture2D" uid="uid://dfat3dd58dea8" path="res://assets/spider/turret/turret3.png" id="16_dsftm"]
+[ext_resource type="Texture2D" uid="uid://bau721yvmnufl" path="res://assets/spider/turret/turret2.png" id="17_47xl6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_47xl6"]
+shader = ExtResource("3_dsftm")
+shader_parameter/amt = 0.0
+shader_parameter/tint = Color(0.529412, 0.85098, 1, 1)
+shader_parameter/tint_amt = 0.75
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yyq4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tbu6m")
+}],
+"loop": true,
+"name": &"cherry_pistol",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xylyd")
+}],
+"loop": true,
+"name": &"cherry_pistol_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4e65p")
+}],
+"loop": true,
+"name": &"cherry_pistol_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_m7rmb")
+}],
+"loop": true,
+"name": &"pistol",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gvhbq")
+}],
+"loop": true,
+"name": &"pistol_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_b2i5a")
+}],
+"loop": true,
+"name": &"pistol_enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_sufsp")
+}],
+"loop": true,
+"name": &"pistol_enemy_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_bo1sm")
+}],
+"loop": true,
+"name": &"pistol_enemy_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_w65rm")
+}],
+"loop": true,
+"name": &"pistol_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_awkr7")
+}],
+"loop": true,
+"name": &"shotgun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bocjb")
+}],
+"loop": true,
+"name": &"shotgun_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_21qtr")
+}],
+"loop": true,
+"name": &"shotgun_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_yod5m")
+}],
+"loop": false,
+"name": &"turret",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_dsftm")
+}],
+"loop": true,
+"name": &"turret_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_47xl6")
+}],
+"loop": true,
+"name": &"turret_up",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_dsftm"]
+resource_name = "phase_in"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/amt")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_47xl6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/amt")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4k0gj"]
+_data = {
+&"RESET": SubResource("Animation_47xl6"),
+&"phase_in": SubResource("Animation_dsftm")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4e65p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_vrrva")
+}],
+"loop": true,
+"name": &"ally",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_xylyd")
+}],
+"loop": true,
+"name": &"enemy",
+"speed": 5.0
+}]
+
+[node name="Gun" type="Node2D"]
+script = ExtResource("1_psn3y")
+
+[node name="BufferTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="StandTimer" type="Timer" parent="."]
+
+[node name="Cloak" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(2, 4)
+texture = ExtResource("2_3o8im")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 1
+material = SubResource("ShaderMaterial_47xl6")
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_yyq4d")
+animation = &"pistol"
+centered = false
+offset = Vector2(0, -5)
+
+[node name="PhaseIn" type="AnimationPlayer" parent="Sprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_4k0gj")
+}
+
+[node name="Flash" type="AnimatedSprite2D" parent="Sprite"]
+visible = false
+position = Vector2(17, -1)
+sprite_frames = SubResource("SpriteFrames_4e65p")
+animation = &"ally"
+
+[node name="Light" type="PointLight2D" parent="Sprite/Flash"]
+enabled = false
+color = Color(0.529412, 0.701961, 1, 1)
+energy = 2.0
+texture = ExtResource("10_r2ro1")
+height = 16.0
+
+[node name="Gunshot" type="Node2D" parent="Sprite"]
+process_mode = 3
+position = Vector2(16, 3)
+script = ExtResource("8_hbs7y")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Sprite/Gunshot"]
+stream = ExtResource("11_olyca")
+attenuation = 2.07053

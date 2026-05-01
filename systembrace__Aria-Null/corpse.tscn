@@ -1,0 +1,176 @@
+[gd_scene load_steps=21 format=3 uid="uid://cdx6cvjgfb4hf"]
+
+[ext_resource type="Texture2D" uid="uid://c3ccut0j24bi" path="res://assets/enemy/corpse.png" id="1_7w2h0"]
+[ext_resource type="Script" uid="uid://pj033yplvpht" path="res://scripts/Enemies/Corpse.gd" id="1_dpoyy"]
+[ext_resource type="Script" uid="uid://cm28rqr4oyr58" path="res://scripts/General/Hurtbox.gd" id="2_wnkra"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="2_xrec7"]
+[ext_resource type="Texture2D" uid="uid://ca357bd2wn3vl" path="res://assets/gunman/corpse.png" id="6_bvq72"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="6_wbph5"]
+[ext_resource type="AudioStream" uid="uid://bkob0a3vqmel" path="res://assets/SFX/break.wav" id="7_6k6us"]
+[ext_resource type="Texture2D" uid="uid://cqy7nc8lwk8cd" path="res://assets/particles/smoke.png" id="9_8cskb"]
+[ext_resource type="Texture2D" uid="uid://coeq0mxf61i6g" path="res://assets/elite/corpse.png" id="9_qx5hc"]
+[ext_resource type="Script" uid="uid://dohwhud7lnijx" path="res://scripts/particles/ParticleManager.gd" id="10_67x12"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="10_fb1j7"]
+[ext_resource type="Texture2D" uid="uid://ce6bfmgk2kqeh" path="res://assets/rolypoly/corpse.png" id="10_yigaa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s2a0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xrec7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hquvw"]
+radius = 7.0
+height = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y2lwe"]
+radius = 4.5
+height = 14.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_85eem"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_qx5hc")
+}],
+"loop": true,
+"name": &"elite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7w2h0")
+}],
+"loop": true,
+"name": &"enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bvq72")
+}],
+"loop": true,
+"name": &"gunman",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_yigaa")
+}],
+"loop": true,
+"name": &"rolypoly",
+"speed": 5.0
+}]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_een0i"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+
+[sub_resource type="Gradient" id="Gradient_vdhhb"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.76, 0.76, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6mmb7"]
+gradient = SubResource("Gradient_vdhhb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nhlys"]
+lifetime_randomness = 0.75
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 1, 0)
+direction = Vector3(0, -2, 0)
+spread = 15.0
+initial_velocity_min = 95.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 300, 0)
+color_ramp = SubResource("GradientTexture1D_6mmb7")
+
+[node name="Corpse" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_dpoyy")
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+position = Vector2(3.38813e-21, 0)
+sprite_frames = SubResource("SpriteFrames_s2a0g")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_wnkra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_hquvw")
+
+[node name="IFrames" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="HitBuffer" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+visible = false
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_y2lwe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_85eem")
+animation = &"gunman"
+autoplay = "enemy"
+offset = Vector2(0, -6)
+
+[node name="Smoke" type="GPUParticles2D" parent="."]
+position = Vector2(0, -4)
+emitting = false
+amount = 25
+texture = ExtResource("9_8cskb")
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_een0i")
+
+[node name="FXManager" type="Node2D" parent="." node_paths=PackedStringArray("hurtbox", "partspawner")]
+position = Vector2(0, -8)
+script = ExtResource("10_67x12")
+hurtbox = NodePath("../Hurtbox")
+partspawner = NodePath("CustomParticleSpawner")
+
+[node name="CustomParticleSpawner" type="Node2D" parent="FXManager"]
+position = Vector2(0, -8)
+script = ExtResource("6_wbph5")
+particles = {
+"gib": Vector2(12, 20)
+}
+
+[node name="Die" type="Node2D" parent="."]
+script = ExtResource("10_fb1j7")
+
+[node name="Die" type="AudioStreamPlayer2D" parent="Die"]
+position = Vector2(0, -14)
+stream = ExtResource("7_6k6us")
+
+[node name="Sparks" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 0.47451, 1)
+position = Vector2(0, -8)
+emitting = false
+amount = 12
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_nhlys")
+
+[node name="Timer" type="Timer" parent="."]

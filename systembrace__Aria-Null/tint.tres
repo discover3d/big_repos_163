@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ctgm76uoutnkj"]
+
+[ext_resource type="Shader" uid="uid://b63y8ngnugu3w" path="res://tint.gdshader" id="1_ccj1k"]
+
+[resource]
+shader = ExtResource("1_ccj1k")
+shader_parameter/tint = Vector3(0.0001, 0.4, 0.307)

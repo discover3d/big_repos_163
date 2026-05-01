@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://klwh5vhm6noe"]
+
+[ext_resource type="TileSet" uid="uid://cukbje60p36ak" path="res://directory_tileset.tres" id="1_is5pl"]
+[ext_resource type="Script" uid="uid://dya6aqicn2dl4" path="res://scripts/Environment/tile_map.gd" id="1_klsek"]
+
+[node name="TileMap" type="Node2D"]
+light_mask = 7
+y_sort_enabled = true
+script = ExtResource("1_klsek")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+light_mask = 7
+z_index = -10
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")
+y_sort_origin = 7
+collision_visibility_mode = 2
+
+[node name="GroundDark" type="TileMapLayer" parent="."]
+modulate = Color(0.68, 0.68, 0.68, 1)
+light_mask = 7
+z_index = -10
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")
+y_sort_origin = 7
+
+[node name="Shadows" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+light_mask = 7
+z_index = -9
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")
+y_sort_origin = 7
+
+[node name="1" type="TileMapLayer" parent="."]
+light_mask = 7
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")
+y_sort_origin = 7
+
+[node name="2" type="TileMapLayer" parent="."]
+light_mask = 7
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")
+y_sort_origin = 56
+
+[node name="background walls" type="TileMapLayer" parent="."]
+modulate = Color(0.4, 0.4, 0.4, 1)
+light_mask = 7
+z_index = -100
+y_sort_enabled = true
+use_parent_material = true
+tile_set = ExtResource("1_is5pl")

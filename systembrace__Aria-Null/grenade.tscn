@@ -1,0 +1,111 @@
+[gd_scene load_steps=14 format=3 uid="uid://cndd3k1ba2f10"]
+
+[ext_resource type="Script" uid="uid://bwaat5kxsoxmx" path="res://scripts/Items/grenade.gd" id="1_xw81j"]
+[ext_resource type="Texture2D" uid="uid://4j43kn17dqnv" path="res://assets/items/grenade.png" id="2_vpime"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="3_21ds8"]
+[ext_resource type="Script" uid="uid://debekff0asmbd" path="res://scripts/General/Hitbox.gd" id="4_0a1dk"]
+[ext_resource type="Texture2D" uid="uid://6nmyyeqc6ppj" path="res://assets/player/aim.png" id="5_y0ref"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="6_bwqou"]
+[ext_resource type="AudioStream" uid="uid://bj7o6yoa03hjg" path="res://assets/SFX/throw.wav" id="7_dolyt"]
+[ext_resource type="AudioStream" uid="uid://debol3075wshp" path="res://assets/SFX/hitwall.wav" id="8_k2t5b"]
+[ext_resource type="AudioStream" uid="uid://vplu7klve6gg" path="res://assets/SFX/grenadebounce.wav" id="9_t8sbj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pif0v"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="Gradient" id="Gradient_of0k6"]
+colors = PackedColorArray(1, 1, 1, 0.768627, 1, 1, 1, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yipb5"]
+radius = 5.0
+height = 14.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jgu4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_21ds8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Grenade" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 20480
+script = ExtResource("1_xw81j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_pif0v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_vpime")
+offset = Vector2(-1, -1)
+
+[node name="Trail" type="Line2D" parent="Sprite2D"]
+show_behind_parent = true
+z_index = -1
+width = 1.0
+gradient = SubResource("Gradient_of0k6")
+
+[node name="SpriteHitbox" type="Area2D" parent="Sprite2D" node_paths=PackedStringArray("targetparent")]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("4_0a1dk")
+targetparent = NodePath("../..")
+damage = 0
+base_posture = 0
+start_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/SpriteHitbox"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_yipb5")
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+scale = Vector2(0.5, 0.666)
+sprite_frames = SubResource("SpriteFrames_jgu4r")
+
+[node name="Hitbox" type="Area2D" parent="." node_paths=PackedStringArray("targetparent")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_0a1dk")
+targetparent = NodePath("..")
+base_posture = 2
+base_knockback = 50
+start_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_yipb5")
+
+[node name="Destination" type="Sprite2D" parent="."]
+show_behind_parent = true
+z_index = -1
+texture = ExtResource("5_y0ref")
+
+[node name="SFX" type="Node2D" parent="."]
+script = ExtResource("6_bwqou")
+amt = 0.05
+
+[node name="Throw" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("7_dolyt")
+
+[node name="HitWall" type="Node2D" parent="."]
+script = ExtResource("6_bwqou")
+
+[node name="HitWall" type="AudioStreamPlayer2D" parent="HitWall"]
+stream = ExtResource("8_k2t5b")
+pitch_scale = 2.0
+
+[node name="Bounce" type="Node2D" parent="."]
+process_mode = 3
+script = ExtResource("6_bwqou")
+db = 6.0
+
+[node name="Bounce" type="AudioStreamPlayer2D" parent="Bounce"]
+stream = ExtResource("9_t8sbj")

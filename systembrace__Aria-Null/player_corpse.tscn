@@ -1,0 +1,116 @@
+[gd_scene load_steps=13 format=3 uid="uid://blkudalca08ct"]
+
+[ext_resource type="Script" uid="uid://cfeoellagg5c7" path="res://scripts/Player/player_corpse.gd" id="1_424i4"]
+[ext_resource type="Texture2D" uid="uid://dpqlf0nowo586" path="res://assets/shadow.png" id="2_buth0"]
+[ext_resource type="Material" uid="uid://cdkt1pqn7d8ul" path="res://outline.tres" id="3_cglpk"]
+[ext_resource type="Texture2D" uid="uid://c5522f5wsaxv8" path="res://assets/player/player_corpse.png" id="5_0osij"]
+[ext_resource type="Texture2D" uid="uid://cqy7nc8lwk8cd" path="res://assets/particles/smoke.png" id="6_nghy6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtieu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_buth0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_84dga"]
+radius = 15.0
+height = 45.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0425"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0osij")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_lbcy3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_6d7id"]
+resource_name = "hitflash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1e-05, 1e-05, 1e-05),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5ngj"]
+_data = {
+&"RESET": SubResource("Animation_lbcy3"),
+&"hitflash": SubResource("Animation_6d7id")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_331wb"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(4, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+
+[node name="PlayerCorpse" type="Area2D" groups=["to_save"]]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_424i4")
+
+[node name="Shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+z_index = -1
+position = Vector2(3.38813e-21, 0)
+sprite_frames = SubResource("SpriteFrames_vtieu")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_84dga")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("3_cglpk")
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_n0425")
+
+[node name="Flash" type="AnimationPlayer" parent="AnimatedSprite2D"]
+libraries = {
+"": SubResource("AnimationLibrary_q5ngj")
+}
+
+[node name="Smoke" type="GPUParticles2D" parent="."]
+position = Vector2(0, -4)
+emitting = false
+amount = 25
+process_material = SubResource("ParticleProcessMaterial_331wb")
+texture = ExtResource("6_nghy6")
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.5

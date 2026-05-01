@@ -1,0 +1,340 @@
+[gd_scene load_steps=43 format=3 uid="uid://b28ul04misfu0"]
+
+[ext_resource type="Script" uid="uid://coget20ctjh7j" path="res://scripts/Environment/checkpoint.gd" id="1_ytbkj"]
+[ext_resource type="Material" uid="uid://cdkt1pqn7d8ul" path="res://outline.tres" id="2_512e7"]
+[ext_resource type="Texture2D" uid="uid://8yxlifg6yqbk" path="res://assets/environment/checkpoint/base.png" id="2_crxcf"]
+[ext_resource type="Texture2D" uid="uid://o5wlawpnvqq" path="res://assets/environment/checkpoint/checkpoint1.png" id="3_ljhb2"]
+[ext_resource type="PackedScene" uid="uid://ckk12lfqtnbtr" path="res://shop.tscn" id="3_pnmk1"]
+[ext_resource type="Texture2D" uid="uid://dncjsaqfvever" path="res://assets/environment/checkpoint/basenormal.png" id="4_03jkq"]
+[ext_resource type="Texture2D" uid="uid://ci8i1ouxcft1o" path="res://assets/environment/checkpoint/checkpoint2.png" id="4_f57y2"]
+[ext_resource type="Texture2D" uid="uid://dk3jog44glunn" path="res://assets/environment/checkpoint/checkpoint3.png" id="5_6jhnt"]
+[ext_resource type="Texture2D" uid="uid://dlwwuc5yhm58t" path="res://assets/environment/checkpoint/checkpoint4.png" id="6_rx8r0"]
+[ext_resource type="Texture2D" uid="uid://dsdnomcgu6rmu" path="res://assets/environment/checkpoint/checkpoint5.png" id="7_hw64l"]
+[ext_resource type="Texture2D" uid="uid://cntcn56ovii62" path="res://assets/environment/checkpoint/checkpoint6.png" id="8_xkg7k"]
+[ext_resource type="Texture2D" uid="uid://fqsqnexhmw0f" path="res://assets/environment/checkpoint/checkpoint7.png" id="9_v6vv6"]
+[ext_resource type="Texture2D" uid="uid://b3vsbl7u62d5e" path="res://assets/environment/checkpoint/checkpoint8.png" id="10_almtv"]
+[ext_resource type="Texture2D" uid="uid://epl4spv14eni" path="res://assets/environment/checkpoint/checkpoint9.png" id="11_bs7sv"]
+[ext_resource type="Texture2D" uid="uid://5kgxfjji3l6u" path="res://assets/environment/checkpoint/checkpoint10.png" id="12_l0ewt"]
+[ext_resource type="Texture2D" uid="uid://cs7sr0s0e7u7o" path="res://assets/environment/shadow.png" id="13_817s8"]
+[ext_resource type="Texture2D" uid="uid://b58s2wu2l7p1i" path="res://assets/environment/checkpoint/checkpointsmall1.png" id="15_esfse"]
+[ext_resource type="Texture2D" uid="uid://6iuhoxypkjtd" path="res://assets/environment/basiclight.tres" id="16_1s5g8"]
+[ext_resource type="Texture2D" uid="uid://b4ou2sxiahnp7" path="res://assets/environment/checkpoint/checkpointsmall2.png" id="16_nb7yf"]
+[ext_resource type="Texture2D" uid="uid://do7vs1p1yorcb" path="res://assets/environment/checkpoint/checkpointsmall3.png" id="17_fux8q"]
+[ext_resource type="Texture2D" uid="uid://gerhhkl17vw0" path="res://assets/environment/checkpoint/checkpointsmall4.png" id="18_vvkua"]
+[ext_resource type="Texture2D" uid="uid://cneqgp0yb1gf7" path="res://assets/environment/checkpoint/checkpointsmall5.png" id="19_52gur"]
+[ext_resource type="Texture2D" uid="uid://nqy5mfdq1ld3" path="res://assets/environment/checkpoint/checkpointsmall6.png" id="20_w6m6v"]
+[ext_resource type="Texture2D" uid="uid://d4fh02dss4c5e" path="res://assets/environment/checkpoint/checkpointsmall7.png" id="21_sl4cu"]
+[ext_resource type="Texture2D" uid="uid://bjc3ceq1xmms" path="res://assets/environment/checkpoint/checkpointsmall8.png" id="22_bqg27"]
+[ext_resource type="Texture2D" uid="uid://vfntxf6pn4oy" path="res://assets/environment/checkpoint/checkpointsmall9.png" id="23_yfg6k"]
+[ext_resource type="Texture2D" uid="uid://bpujjap1e0yui" path="res://assets/environment/white_light.png" id="24_sl4cu"]
+[ext_resource type="Texture2D" uid="uid://b8x1stc163tds" path="res://assets/environment/checkpoint/checkpointparticles.png" id="27_w6m6v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8x3y6"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmaw5"]
+size = Vector2(18, 18)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1llhn"]
+diffuse_texture = ExtResource("2_crxcf")
+normal_texture = ExtResource("4_03jkq")
+
+[sub_resource type="Shader" id="Shader_dyqn2"]
+code = "shader_type canvas_item;
+
+uniform vec4 color : source_color = vec4(1.0);
+uniform float width : hint_range(0, 10) = 1.0;
+uniform int pattern : hint_range(0, 2) = 0; // diamond, circle, square
+uniform bool inside = false;
+uniform bool add_margins = true; // only useful when inside is false
+
+void vertex() {
+	if (add_margins) {
+		VERTEX += (UV * 2.0 - 1.0) * width;
+	}
+}
+
+bool hasContraryNeighbour(vec2 uv, vec2 texture_pixel_size, sampler2D texture) {
+	for (float i = -ceil(width); i <= ceil(width); i++) {
+		float x = abs(i) > width ? width * sign(i) : i;
+		float offset;
+		
+		if (pattern == 0) {
+			offset = width - abs(x);
+		} else if (pattern == 1) {
+			offset = floor(sqrt(pow(width + 0.5, 2) - x * x));
+		} else if (pattern == 2) {
+			offset = width;
+		}
+		
+		for (float j = -ceil(offset); j <= ceil(offset); j++) {
+			float y = abs(j) > offset ? offset * sign(j) : j;
+			vec2 xy = uv + texture_pixel_size * vec2(x, y);
+			
+			if ((xy != clamp(xy, vec2(0.0), vec2(1.0)) || texture(texture, xy).a <= 0.0) == inside) {
+				return true;
+			}
+		}
+	}
+	
+	return false;
+}
+
+void fragment() {
+	vec2 uv = UV;
+	
+	if (add_margins) {
+		vec2 texture_pixel_size = vec2(1.0) / (vec2(1.0) / TEXTURE_PIXEL_SIZE + vec2(width * 2.0));
+		
+		uv = (uv - texture_pixel_size * width) * TEXTURE_PIXEL_SIZE / texture_pixel_size;
+		
+		if (uv != clamp(uv, vec2(0.0), vec2(1.0))) {
+			COLOR.a = 0.0;
+		} else {
+			COLOR = texture(TEXTURE, uv);
+		}
+	} else {
+		COLOR = texture(TEXTURE, uv);
+	}
+	
+	if ((COLOR.a > 0.0) == inside && hasContraryNeighbour(uv, TEXTURE_PIXEL_SIZE, TEXTURE)) {
+		COLOR.rgb = inside ? mix(COLOR.rgb, color.rgb, color.a) : color.rgb;
+		COLOR.a += (1.0 - COLOR.a) * color.a;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g82oj"]
+resource_local_to_scene = true
+shader = SubResource("Shader_dyqn2")
+shader_parameter/color = Color(1, 1, 0.47451, 0.188235)
+shader_parameter/width = 2.0
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_osjgg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ljhb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f57y2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6jhnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rx8r0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hw64l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xkg7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v6vv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_almtv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bs7sv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l0ewt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_esfse")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nb7yf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_fux8q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_vvkua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_52gur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_w6m6v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_sl4cu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bqg27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_yfg6k")
+}],
+"loop": true,
+"name": &"small",
+"speed": 6.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w6m6v"]
+light_mode = 1
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w6m6v"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 8, 1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 35.0
+initial_velocity_max = 75.0
+gravity = Vector3(0, 0, 0)
+damping_min = 50.0
+damping_max = 50.0
+anim_speed_min = 1.0
+anim_speed_max = 2.0
+anim_offset_max = 1.0
+
+[sub_resource type="Curve" id="Curve_w6m6v"]
+_data = [Vector2(0, 0.857534), 0.0, 1.80601, 0, 0, Vector2(0.148148, 1), 0.0, 0.0, 0, 0, Vector2(0.875421, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.84863), -2.34229, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_sl4cu"]
+curve = SubResource("Curve_w6m6v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sl4cu"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 28.0
+emission_ring_inner_radius = 12.0
+emission_ring_cone_angle = 90.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.15
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_sl4cu")
+anim_speed_min = 1.0
+anim_speed_max = 2.0
+anim_offset_max = 1.0
+
+[sub_resource type="Curve" id="Curve_sl4cu"]
+_data = [Vector2(0, 0.866438), 0.0, 2.89244, 0, 0, Vector2(0.131313, 1), 0.0, 0.0, 0, 0, Vector2(0.885522, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.84863), -1.73982, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_bqg27"]
+curve = SubResource("Curve_sl4cu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bqg27"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 28.0
+emission_ring_inner_radius = 12.0
+emission_ring_cone_angle = 90.0
+spread = 0.0
+orbit_velocity_min = -0.15
+orbit_velocity_max = -0.0999999
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_bqg27")
+anim_speed_min = 1.0
+anim_speed_max = 2.0
+anim_offset_max = 1.0
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("1_ytbkj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CircleShape2D_8x3y6")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 33280
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_vmaw5")
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+light_mask = 3
+material = ExtResource("2_512e7")
+texture = SubResource("CanvasTexture_1llhn")
+
+[node name="Glowy" type="AnimatedSprite2D" parent="."]
+light_mask = 8
+material = SubResource("ShaderMaterial_g82oj")
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_osjgg")
+animation = &"small"
+autoplay = "default"
+
+[node name="GlowLight" type="PointLight2D" parent="Glowy"]
+position = Vector2(0, 6)
+energy = 0.75
+range_item_cull_mask = 8
+texture = ExtResource("24_sl4cu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Shop" parent="CanvasLayer" instance=ExtResource("3_pnmk1")]
+visible = false
+
+[node name="Shadow" type="Sprite2D" parent="."]
+visible = false
+show_behind_parent = true
+position = Vector2(9, 0)
+scale = Vector2(2, 16)
+texture = ExtResource("13_817s8")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 1, 0.47451, 1)
+range_item_cull_mask = 3
+texture = ExtResource("16_1s5g8")
+texture_scale = 4.0
+height = 16.0
+
+[node name="Activate" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_w6m6v")
+emitting = false
+amount = 20
+texture = ExtResource("27_w6m6v")
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_w6m6v")
+
+[node name="Swirl" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_w6m6v")
+position = Vector2(0, -10)
+emitting = false
+amount = 4
+texture = ExtResource("27_w6m6v")
+lifetime = 5.2
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sl4cu")
+
+[node name="Swirl2" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_w6m6v")
+position = Vector2(0, -10)
+emitting = false
+amount = 4
+texture = ExtResource("27_w6m6v")
+lifetime = 5.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_bqg27")

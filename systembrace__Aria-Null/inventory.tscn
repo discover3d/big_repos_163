@@ -1,0 +1,196 @@
+[gd_scene load_steps=23 format=3 uid="uid://dlqwvp3x2ob67"]
+
+[ext_resource type="PackedScene" uid="uid://dsqook3nggvc2" path="res://HUD.tscn" id="1_3d4ap"]
+[ext_resource type="Script" uid="uid://byo4c3ynypsxh" path="res://scripts/Player/inventory.gd" id="1_g6of2"]
+[ext_resource type="Texture2D" uid="uid://cx3y2bnacxem1" path="res://assets/HUD/inventory/harpoon.png" id="2_6a2vb"]
+[ext_resource type="PackedScene" uid="uid://d3p8jc2s8pehy" path="res://pause_menu.tscn" id="3_2mgsg"]
+[ext_resource type="Texture2D" uid="uid://de03w17qti1up" path="res://assets/HUD/inventory/shield.png" id="3_b541n"]
+[ext_resource type="Texture2D" uid="uid://bumprkn8ko3vc" path="res://assets/player/cursor.png" id="3_dnscm"]
+[ext_resource type="Script" uid="uid://rbn77n7mkjf2" path="res://scripts/General/Mouse.gd" id="4_fpdgh"]
+[ext_resource type="PackedScene" uid="uid://dtiqjbfo5xwgr" path="res://inventory_menu.tscn" id="4_xhxcs"]
+[ext_resource type="AudioStream" uid="uid://dn6dhb8yelstl" path="res://assets/SFX/chargeitem.wav" id="5_0kuel"]
+[ext_resource type="Texture2D" uid="uid://dfepaxsyj8rml" path="res://assets/HUD/inventory/pistol.png" id="5_tbf5g"]
+[ext_resource type="Texture2D" uid="uid://btbtnm1jj57qw" path="res://assets/HUD/inventory/shotgun.png" id="6_isf8c"]
+[ext_resource type="AudioStream" uid="uid://cyjh3scp5gl5k" path="res://assets/SFX/noammo.wav" id="6_yxcm8"]
+[ext_resource type="PackedScene" uid="uid://bmdin3w6xbs2i" path="res://gun.tscn" id="9_lsn6k"]
+[ext_resource type="Script" uid="uid://dcmpd4no1svpo" path="res://scripts/Items/Item.gd" id="11_f6ms2"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="11_xobf6"]
+[ext_resource type="AudioStream" uid="uid://uecm6hrmu0va" path="res://assets/SFX/itemready.wav" id="14_fqmyy"]
+[ext_resource type="AudioStream" uid="uid://dvrnjjls8basj" path="res://assets/SFX/equip.wav" id="14_tg2ty"]
+[ext_resource type="PackedScene" uid="uid://dswaj487j8ptb" path="res://shield.tscn" id="15_8xn2g"]
+[ext_resource type="PackedScene" uid="uid://cdanq7v8w6uj8" path="res://grapple.tscn" id="17_n787p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qs862"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6a2vb")
+}],
+"loop": true,
+"name": &"harpoon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tbf5g")
+}],
+"loop": false,
+"name": &"pistol",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_b541n")
+}],
+"loop": true,
+"name": &"shield",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_isf8c")
+}],
+"loop": false,
+"name": &"shotgun",
+"speed": 0.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_kucie"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ju1cv"]
+gradient = SubResource("Gradient_kucie")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Inventory" type="Node2D" groups=["to_save"]]
+y_sort_enabled = true
+script = ExtResource("1_g6of2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Gun" type="AnimatedSprite2D" parent="CanvasLayer"]
+visible = false
+z_index = 10
+position = Vector2(240, 107)
+sprite_frames = SubResource("SpriteFrames_qs862")
+animation = &"harpoon"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Gun"]
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_mode = 3
+position_smoothing_speed = 12.0
+
+[node name="Hud" parent="Camera2D" instance=ExtResource("1_3d4ap")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D"]
+process_mode = 3
+layer = 2
+
+[node name="PauseMenu" parent="Camera2D/CanvasLayer" instance=ExtResource("3_2mgsg")]
+visible = false
+
+[node name="InventoryMenu" parent="Camera2D/CanvasLayer" instance=ExtResource("4_xhxcs")]
+visible = false
+
+[node name="MouseLayer" type="CanvasLayer" parent="Camera2D"]
+process_mode = 3
+
+[node name="Mouse" type="Sprite2D" parent="Camera2D/MouseLayer"]
+z_index = 10
+texture = ExtResource("3_dnscm")
+script = ExtResource("4_fpdgh")
+
+[node name="Charge" type="Node2D" parent="."]
+script = ExtResource("11_xobf6")
+db = 3.0
+
+[node name="Charge" type="AudioStreamPlayer2D" parent="Charge"]
+stream = ExtResource("5_0kuel")
+volume_db = -6.0
+
+[node name="NoAmmo" type="Node2D" parent="."]
+script = ExtResource("11_xobf6")
+
+[node name="NoAmmo" type="AudioStreamPlayer2D" parent="NoAmmo"]
+stream = ExtResource("6_yxcm8")
+
+[node name="EquipGun" type="Node2D" parent="."]
+script = ExtResource("11_xobf6")
+amt = 0.1
+db = -2.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="EquipGun"]
+stream = ExtResource("14_tg2ty")
+
+[node name="EquipItem" type="Node2D" parent="."]
+script = ExtResource("11_xobf6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="EquipItem"]
+stream = ExtResource("14_fqmyy")
+
+[node name="Shield" parent="." instance=ExtResource("15_8xn2g")]
+position = Vector2(0, 16)
+
+[node name="Pistol" parent="." instance=ExtResource("9_lsn6k")]
+cloak = true
+
+[node name="Shotgun" parent="." instance=ExtResource("9_lsn6k")]
+gun_name = "shotgun"
+buffertime = 0.35
+standtime = 0.35
+damage = 0.25
+bullet_speed = 480
+speed_mod = 64
+bullets_per_shot = 12
+spread = 30
+bullet_size = 0.5
+cloak = true
+numshots = 6
+
+[node name="Harpoon" parent="." instance=ExtResource("17_n787p")]
+cloak = true
+
+[node name="Earthshaker" type="Node2D" parent="."]
+script = ExtResource("11_f6ms2")
+type = "earthshaker"
+chargetime = 60
+
+[node name="Timer" type="Timer" parent="Earthshaker"]
+one_shot = true
+
+[node name="Ready" type="Node2D" parent="Earthshaker"]
+script = ExtResource("11_xobf6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Earthshaker/Ready"]
+stream = ExtResource("14_fqmyy")
+
+[node name="Grenades" type="Node2D" parent="."]
+script = ExtResource("11_f6ms2")
+buffer = 1.0
+chargetime = 30
+
+[node name="Timer" type="Timer" parent="Grenades"]
+one_shot = true
+
+[node name="Ready" type="Node2D" parent="Grenades"]
+script = ExtResource("11_xobf6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Grenades/Ready"]
+stream = ExtResource("14_fqmyy")
+
+[node name="Lamp" type="PointLight2D" parent="."]
+position = Vector2(0, 16)
+enabled = false
+energy = 1.5
+range_item_cull_mask = 2
+shadow_item_cull_mask = 0
+texture = SubResource("GradientTexture2D_ju1cv")
+texture_scale = 2.5
+height = 16.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+current = true

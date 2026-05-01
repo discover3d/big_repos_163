@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://c648cmnhwwu7q"]
+
+[ext_resource type="Texture2D" uid="uid://b6aals4acx5f8" path="res://assets/guns/wall_crack.png" id="1_ewgtt"]
+[ext_resource type="Texture2D" uid="uid://b5afvsqjsq7l1" path="res://assets/guns/decal1.png" id="1_myeqy"]
+[ext_resource type="Texture2D" uid="uid://bpx62xfbdcvvd" path="res://assets/guns/decal2.png" id="2_c0xix"]
+[ext_resource type="Texture2D" uid="uid://c7wnr8ylt06h7" path="res://assets/guns/decal3.png" id="3_88otp"]
+[ext_resource type="Script" uid="uid://h55io7w8pdgd" path="res://scripts/particles/decal.gd" id="3_qkdp5"]
+[ext_resource type="Texture2D" uid="uid://b1flb2lq5njng" path="res://assets/guns/decal4.png" id="4_7cpg4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eragk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ewgtt")
+}],
+"loop": true,
+"name": &"crack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_myeqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_c0xix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_88otp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7cpg4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_p1ydo"]
+b = Vector2(0, 6)
+
+[node name="Decal" type="AnimatedSprite2D"]
+modulate = Color(1, 1, 1, 0.501961)
+y_sort_enabled = true
+sprite_frames = SubResource("SpriteFrames_eragk")
+offset = Vector2(0, -24)
+script = ExtResource("3_qkdp5")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Left" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left"]
+position = Vector2(-3, -6)
+shape = SubResource("SegmentShape2D_p1ydo")
+
+[node name="Right" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right"]
+position = Vector2(3, -6)
+shape = SubResource("SegmentShape2D_p1ydo")

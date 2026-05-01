@@ -1,0 +1,94 @@
+[gd_scene load_steps=11 format=3 uid="uid://bi5ues1dp0fyo"]
+
+[ext_resource type="Theme" uid="uid://ma45dig1kfs" path="res://assets/font.tres" id="1_nyhq1"]
+[ext_resource type="Script" uid="uid://ke718hcmhpgo" path="res://scripts/Menus/main_menu.gd" id="1_t2agf"]
+[ext_resource type="Texture2D" uid="uid://dkj5hxxmifncy" path="res://assets/HUD/title.png" id="2_0o4t1"]
+[ext_resource type="Material" uid="uid://ctgm76uoutnkj" path="res://tint.tres" id="2_f5rey"]
+[ext_resource type="PackedScene" uid="uid://bty750ng6o6y0" path="res://options_menu.tscn" id="4_gso84"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="6_dxyw1"]
+[ext_resource type="AudioStream" uid="uid://hup28qfco443" path="res://assets/SFX/back.wav" id="7_y2xqv"]
+[ext_resource type="AudioStream" uid="uid://c8oiprnpqbgvm" path="res://assets/SFX/select.wav" id="8_q3m7e"]
+[ext_resource type="Texture2D" uid="uid://bumprkn8ko3vc" path="res://assets/player/cursor.png" id="9_m5cl5"]
+[ext_resource type="Script" uid="uid://rbn77n7mkjf2" path="res://scripts/General/Mouse.gd" id="10_imja5"]
+
+[node name="Main" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_t2agf")
+
+[node name="Control" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_0o4t1")
+stretch_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+material = ExtResource("2_f5rey")
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_nyhq1")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="MainMenu" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="Control/PanelContainer/MarginContainer/MainMenu"]
+layout_mode = 2
+text = "New game"
+
+[node name="Endless" type="Button" parent="Control/PanelContainer/MarginContainer/MainMenu"]
+layout_mode = 2
+theme = ExtResource("1_nyhq1")
+text = "Arena"
+
+[node name="Options" type="Button" parent="Control/PanelContainer/MarginContainer/MainMenu"]
+layout_mode = 2
+theme = ExtResource("1_nyhq1")
+text = "Options
+"
+
+[node name="Quit" type="Button" parent="Control/PanelContainer/MarginContainer/MainMenu"]
+layout_mode = 2
+theme = ExtResource("1_nyhq1")
+text = "Quit"
+
+[node name="OptionsMenu" parent="." instance=ExtResource("4_gso84")]
+visible = false
+
+[node name="SFXBack" type="Node2D" parent="."]
+script = ExtResource("6_dxyw1")
+
+[node name="SFXBack" type="AudioStreamPlayer" parent="SFXBack"]
+stream = ExtResource("7_y2xqv")
+
+[node name="SFXConfirm" type="Node2D" parent="."]
+script = ExtResource("6_dxyw1")
+
+[node name="SFXConfirm" type="AudioStreamPlayer" parent="SFXConfirm"]
+stream = ExtResource("8_q3m7e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Mouse" type="Sprite2D" parent="CanvasLayer"]
+texture = ExtResource("9_m5cl5")
+script = ExtResource("10_imja5")

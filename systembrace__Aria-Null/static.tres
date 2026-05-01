@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://nhbj8and4kdg"]
+
+[ext_resource type="Shader" uid="uid://8x7w2eduqvce" path="res://static.gdshader" id="1_p32tk"]
+
+[resource]
+shader = ExtResource("1_p32tk")
+shader_parameter/color1 = Color(0, 0.054902, 0.0313726, 1)
+shader_parameter/amt = 0.75
+shader_parameter/alpha = 0.1

@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://dgo32neglqtxw"]
+
+[ext_resource type="Texture2D" uid="uid://by3ploak78l1x" path="res://assets/environment/pole.png" id="1_6w55b"]
+[ext_resource type="Script" uid="uid://dhd4bjsaibo6c" path="res://decoration.gd" id="1_8kl2y"]
+[ext_resource type="Script" uid="uid://cm28rqr4oyr58" path="res://scripts/General/Hurtbox.gd" id="2_24yto"]
+[ext_resource type="Texture2D" uid="uid://cunyjjus015hl" path="res://assets/environment/polenormal.png" id="3_eq2rx"]
+[ext_resource type="PackedScene" uid="uid://cvknv1vfgxtwt" path="res://rope.tscn" id="5_8kl2y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eq2rx"]
+size = Vector2(8, 8)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_8kl2y"]
+diffuse_texture = ExtResource("1_6w55b")
+normal_texture = ExtResource("3_eq2rx")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_24yto"]
+radius = 21.0
+height = 42.0
+
+[node name="Pole" type="CharacterBody2D"]
+collision_layer = 50688
+collision_mask = 0
+script = ExtResource("1_8kl2y")
+heavy = true
+grappleable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_eq2rx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 7
+texture = SubResource("CanvasTexture_8kl2y")
+offset = Vector2(0, -16)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2097152
+script = ExtResource("2_24yto")
+always_hittable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_24yto")
+
+[node name="IFrames" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="HitBuffer" type="Timer" parent="Hurtbox"]
+one_shot = true
+
+[node name="Rope" parent="." instance=ExtResource("5_8kl2y")]
+position = Vector2(-2, -11)
+weight = 0.25
+stiffness = 4.5
+
+[node name="End" parent="Rope" index="0"]
+position = Vector2(5, -13)
+
+[node name="Rope2" parent="." instance=ExtResource("5_8kl2y")]
+position = Vector2(-6, -30)
+weight = 0.3
+stiffness = 5.0
+
+[node name="End" parent="Rope2" index="0"]
+position = Vector2(9, 6)
+
+[node name="Rope4" parent="." instance=ExtResource("5_8kl2y")]
+position = Vector2(-6, -30)
+weight = 0.1
+stiffness = 5.5
+
+[node name="End" parent="Rope4" index="0"]
+position = Vector2(4, 30)
+
+[node name="Rope3" parent="." instance=ExtResource("5_8kl2y")]
+position = Vector2(4, -34)
+weight = 0.35
+stiffness = 4.0
+
+[node name="End" parent="Rope3" index="0"]
+position = Vector2(-2, 32)
+
+[node name="Rope5" parent="." instance=ExtResource("5_8kl2y")]
+position = Vector2(3, -24)
+weight = 0.35
+stiffness = 5.0
+
+[node name="End" parent="Rope5" index="0"]
+position = Vector2(-1, 25)
+
+[editable path="Rope"]
+[editable path="Rope2"]
+[editable path="Rope4"]
+[editable path="Rope3"]
+[editable path="Rope5"]

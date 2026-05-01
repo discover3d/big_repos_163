@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3 uid="uid://u28gxyccwyap"]
+
+[ext_resource type="Texture2D" uid="uid://caui5uv50sigs" path="res://assets/environment/box.png" id="1_ad2gu"]
+[ext_resource type="Script" uid="uid://bov25dhx4inn" path="res://scripts/Environment/breakable.gd" id="1_bwyd4"]
+[ext_resource type="Texture2D" uid="uid://b0aih2yik72ev" path="res://assets/environment/boxnormal.png" id="2_idslt"]
+[ext_resource type="Script" uid="uid://bi4jkgbckgqpo" path="res://scripts/particles/PartSpawner.gd" id="5_ca260"]
+[ext_resource type="Material" uid="uid://bfq2822la1vq2" path="res://DustPuffSmall.tres" id="6_3d203"]
+[ext_resource type="Texture2D" uid="uid://dohrjcvlnw28b" path="res://assets/particles/explosion/dustcloud.png" id="8_axt8i"]
+[ext_resource type="Script" uid="uid://e68cld8r8c04" path="res://scripts/General/SoundPlayer.gd" id="9_vetdb"]
+[ext_resource type="AudioStream" uid="uid://bh2lys1bjqa2y" path="res://assets/SFX/desertcorpse.wav" id="10_ydke4"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4e04w"]
+diffuse_texture = ExtResource("1_ad2gu")
+normal_texture = ExtResource("2_idslt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jx11e"]
+size = Vector2(13, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lhvc4"]
+size = Vector2(17, 17)
+
+[node name="Box" type="CharacterBody2D"]
+collision_layer = 42496
+collision_mask = 0
+script = ExtResource("1_bwyd4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 3
+texture = SubResource("CanvasTexture_4e04w")
+offset = Vector2(0.5, -3.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_jx11e")
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 2097292
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_lhvc4")
+
+[node name="PartSpawner" type="Node2D" parent="."]
+script = ExtResource("5_ca260")
+particles = {
+"gib": Vector2(4, 8),
+"rubble": Vector2(3, 6)
+}
+
+[node name="DustPuff" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 25
+texture = ExtResource("8_axt8i")
+one_shot = true
+explosiveness = 0.9
+process_material = ExtResource("6_3d203")
+
+[node name="Die" type="Node2D" parent="."]
+script = ExtResource("9_vetdb")
+amt = 0.1
+db = 3.0
+
+[node name="Die" type="AudioStreamPlayer2D" parent="Die"]
+position = Vector2(0, -14)
+stream = ExtResource("10_ydke4")
